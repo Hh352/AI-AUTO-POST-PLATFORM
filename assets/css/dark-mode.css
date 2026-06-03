@@ -1,0 +1,298 @@
+/* 
+ * Frontend Dark Mode Styles
+ * Applied when <body> has .dark-mode class
+ */
+
+body.dark-mode {
+  background-color: #1a1b26 !important;
+  color: #a9b1d6 !important;
+  --surface: #24283b;
+  --surface-dim: #1f2335;
+  --surface-bright: #24283b;
+  --surface-variant: #1a1b26;
+  --surface-container-lowest: #24283b;
+  --surface-container-low: #1f2335;
+  --surface-container: #1f2335;
+  --surface-container-high: #1a1b26;
+  --surface-container-highest: #1a1b26;
+  --background: #1a1b26;
+  --on-background: #a9b1d6;
+  --on-surface: #c0caf5;
+  --on-surface-variant: #9aa5ce;
+  --outline: rgba(255, 255, 255, 0.1);
+  --outline-variant: rgba(255, 255, 255, 0.1);
+  --inverse-surface: #c0caf5;
+  --inverse-on-surface: #1a1b26;
+}
+
+/* Badge / Label */
+body.dark-mode .bg-label-primary {
+  background-color: rgba(105, 108, 255, 0.2) !important;
+  color: #c3c0ff !important;
+  box-shadow: 0 0 10px rgba(105, 108, 255, 0.15) !important;
+  border: 1px solid rgba(105, 108, 255, 0.3) !important;
+}
+body.dark-mode .bg-label-primary.text-primary,
+body.dark-mode .bg-label-primary i {
+  color: #c3c0ff !important;
+}
+
+body.dark-mode .bg-white {
+  background-color: #1a1b26 !important;
+}
+
+body.dark-mode .bg-light {
+  background-color: #16161e !important;
+}
+
+body.dark-mode .text-dark,
+body.dark-mode .success-title {
+  color: #c0caf5 !important;
+}
+
+body.dark-mode .text-primary {
+  color: #7aa2f7 !important;
+}
+
+body.dark-mode .text-muted {
+  color: #9aa5ce !important;
+}
+
+/* Glass effect overrides */
+body.dark-mode .glass-effect {
+  background: rgba(36, 40, 59, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Cards and Bento items */
+body.dark-mode .card,
+body.dark-mode .bento-item,
+body.dark-mode .bg-notes {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-mode .card.bg-white {
+  background-color: #24283b !important;
+}
+
+body.dark-mode .shadow-sm {
+  box-shadow: 0 .125rem .25rem rgba(0,0,0,.5) !important;
+}
+body.dark-mode .shadow-lg {
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.5) !important;
+}
+
+/* Borders */
+body.dark-mode .border-top,
+body.dark-mode .border-bottom,
+body.dark-mode .border,
+body.dark-mode .border-end {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Navbar specific */
+body.dark-mode .navbar {
+  background: rgba(26, 27, 38, 0.85) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark-mode .navbar-brand span {
+  color: #c0caf5 !important;
+}
+body.dark-mode .navbar-brand .text-primary {
+  color: #7aa2f7 !important; /* Lighter primary for dark mode */
+}
+
+/* Footer specific */
+body.dark-mode footer {
+  background-color: #1a1b26 !important;
+}
+
+/* Inputs and Forms */
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .form-input,
+body.dark-mode .autosize-textarea,
+body.dark-mode .custom-select-trigger {
+  background-color: #16161e !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #c0caf5 !important;
+}
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus,
+body.dark-mode .form-input:focus,
+body.dark-mode .autosize-textarea:focus,
+body.dark-mode .custom-select.open .custom-select-trigger {
+  background-color: #16161e !important;
+  color: #c0caf5 !important;
+  border-color: #7aa2f7 !important;
+}
+body.dark-mode .input-group-text {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #c0caf5 !important;
+}
+body.dark-mode .float-label {
+  background-color: transparent !important;
+  color: #9aa5ce !important;
+}
+body.dark-mode .field-icon {
+  color: #9aa5ce !important;
+}
+body.dark-mode .form-input:focus ~ .float-label,
+body.dark-mode .form-input:not(:placeholder-shown) ~ .float-label,
+body.dark-mode .form-input.has-value ~ .float-label {
+  background-color: #24283b !important; /* Matches the card background */
+  color: #7aa2f7 !important;
+}
+body.dark-mode .custom-options {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark-mode .custom-option {
+  background-color: transparent !important;
+  color: #c0caf5 !important;
+}
+body.dark-mode .custom-option:hover {
+  background-color: #1f2335 !important;
+  color: #7aa2f7 !important;
+}
+body.dark-mode .custom-option.selected {
+  background-color: rgba(122, 162, 247, 0.1) !important;
+  color: #7aa2f7 !important;
+}
+
+/* Badges and tags */
+body.dark-mode .bg-label-secondary {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #c0caf5 !important;
+}
+
+/* Valid / Error states overrides */
+body.dark-mode .form-input.input-valid {
+  background-color: rgba(22, 163, 74, 0.1) !important;
+  border-color: #16a34a !important;
+}
+body.dark-mode .form-input.input-error,
+body.dark-mode .field-error .form-input {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  border-color: #ef4444 !important;
+}
+body.dark-mode .form-input:-webkit-autofill,
+body.dark-mode .form-input:-webkit-autofill:hover, 
+body.dark-mode .form-input:-webkit-autofill:focus, 
+body.dark-mode .form-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #16161e inset !important;
+  -webkit-text-fill-color: #c0caf5 !important;
+}
+
+/* Checkbox and radio */
+body.dark-mode .custom-check {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+body.dark-mode .custom-check:checked {
+  background-color: #7aa2f7 !important;
+  border-color: #7aa2f7 !important;
+}
+
+/* Accordion (FAQ) */
+body.dark-mode .accordion-item {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark-mode .accordion-button {
+  background-color: #24283b !important;
+  color: #c0caf5 !important;
+}
+body.dark-mode .accordion-button:not(.collapsed) {
+  background-color: #1f2335 !important;
+  color: #7aa2f7 !important;
+}
+body.dark-mode .accordion-body {
+  color: #a9b1d6 !important;
+}
+
+/* Dropdowns */
+body.dark-mode .dropdown-menu {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark-mode .dropdown-item {
+  color: #c0caf5 !important;
+}
+body.dark-mode .dropdown-item:hover {
+  background-color: #1f2335 !important;
+}
+
+/* Modals */
+body.dark-mode .modal-content {
+  background-color: #24283b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Test layout specifics */
+body.dark-mode .question-block {
+  background-color: #1a1b26 !important;
+}
+body.dark-mode .option-label {
+  background-color: #1a1b26 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #c0caf5 !important;
+}
+body.dark-mode .option-label:hover {
+  border-color: #7aa2f7 !important;
+  background-color: rgba(122, 162, 247, 0.1) !important;
+}
+body.dark-mode .btn-check:checked + .option-label {
+  background-color: rgba(122, 162, 247, 0.2) !important;
+  border-color: #7aa2f7 !important;
+}
+body.dark-mode .progress {
+  background-color: #16161e !important;
+}
+
+/* Start Page Inline Style Overrides */
+body.dark-mode header[style*="background:#fff"],
+body.dark-mode header[style*="background: #fff"],
+body.dark-mode div[style*="background:#fff"],
+body.dark-mode div[style*="background: #fff"],
+body.dark-mode footer[style*="background:#fff"],
+body.dark-mode footer[style*="background: #fff"] {
+  background: var(--surface) !important;
+  border-color: var(--outline) !important;
+}
+body.dark-mode [style*="color:#031635"],
+body.dark-mode [style*="color: #031635"] {
+  color: var(--on-surface) !important;
+}
+body.dark-mode [style*="color:#64748b"],
+body.dark-mode [style*="color: #64748b"],
+body.dark-mode [style*="color:#94a3b8"],
+body.dark-mode [style*="color: #94a3b8"] {
+  color: var(--on-surface-variant) !important;
+}
+body.dark-mode [style*="background:#e0e7ff"],
+body.dark-mode [style*="background: #e0e7ff"] {
+  background: rgba(122, 162, 247, 0.15) !important;
+  color: #7aa2f7 !important;
+}
+body.dark-mode [style*="color:#3b4891"] {
+  color: #c0caf5 !important;
+}
+
+/* Hero Background Override */
+body.dark-mode .hero-bg {
+  background: linear-gradient(135deg, #0f111a 0%, #171925 50%, #1a1c2d 100%) !important;
+}
+
+/* Start Form Checkbox and Rules Text Overrides */
+body.dark-mode .rules-card li,
+body.dark-mode .rules-card span[style*="color:#44474e"],
+body.dark-mode #confirm-container span[style*="color:#44474e"] {
+  color: #c0caf5 !important;
+}

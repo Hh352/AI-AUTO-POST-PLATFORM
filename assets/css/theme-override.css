@@ -1,0 +1,88 @@
+/* Color Overrides to match the deep blue design across the entire system */
+:root {
+  --bs-primary: #3525cd;
+  --bs-primary-rgb: 53, 37, 205;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Be Vietnam Pro', sans-serif !important;
+}
+
+/* Primary color utilities */
+.text-primary { color: #3525cd !important; }
+.bg-primary { background-color: #3525cd !important; }
+.btn-primary { 
+  background-color: #3525cd !important; 
+  border-color: #3525cd !important; 
+  box-shadow: 0 4px 12px rgba(53, 37, 205, 0.2) !important;
+}
+.btn-primary:hover { 
+  background-color: #2f2ebe !important; 
+  border-color: #2f2ebe !important; 
+  transform: translateY(-2px);
+}
+.btn-outline-primary {
+  color: #3525cd !important;
+  border-color: #3525cd !important;
+}
+.btn-outline-primary:hover {
+  background-color: #3525cd !important;
+  color: #fff !important;
+}
+.bg-label-primary { 
+  background-color: #e2dfff !important; 
+  color: #3525cd !important; 
+}
+.bg-primary-soft { background-color: #e5eeff !important; }
+.text-primary-dark { color: #3525cd !important; }
+
+/* Custom elements from forms and tests */
+.form-input:focus {
+  border-color: #3525cd !important;
+  box-shadow: 0 0 0 3px rgba(53, 37, 205, 0.1) !important;
+}
+.form-input:focus ~ .float-label,
+.form-input.has-value ~ .float-label,
+.form-input:not(:placeholder-shown) ~ .float-label {
+  color: #3525cd !important;
+}
+.form-input:focus ~ .float-label ~ .field-icon,
+.form-input:focus + .float-label + .field-icon,
+.form-input:focus ~ .field-icon {
+  color: #3525cd !important;
+}
+
+.custom-select-trigger:hover {
+  border-color: #3525cd !important;
+}
+.custom-select.open .custom-select-trigger {
+  border-color: #3525cd !important;
+  box-shadow: 0 0 0 3px rgba(53, 37, 205, 0.1) !important;
+}
+.custom-option:hover {
+  background-color: rgba(53, 37, 205, 0.05) !important;
+  color: #3525cd !important;
+}
+.custom-option.selected {
+  background-color: rgba(53, 37, 205, 0.1) !important;
+  color: #3525cd !important;
+}
+
+.btn-start {
+  background: #3525cd !important;
+  box-shadow: 0 4px 12px rgba(53, 37, 205, 0.25) !important;
+}
+.custom-check {
+  accent-color: #3525cd !important;
+}
+.custom-check:focus { 
+  outline: 2px solid rgba(53, 37, 205, 0.5) !important; 
+}
+.rules-card {
+  background: rgba(53, 37, 205, 0.05) !important;
+  border: 1px solid rgba(53, 37, 205, 0.2) !important;
+}

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Dashboard - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+    .card-stat-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <!-- Chart.js CDN for beautiful reports -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item active" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Tổng quan hệ thống AI Auto Post</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <!-- Statistics Cards -->
+            <div class="row">
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-secondary"><i class="bx bx-task text-secondary fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Tổng số job</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-total-jobs">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-info"><i class="bx bx-loader text-info fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Job đang chạy</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-running-jobs">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-success"><i class="bx bx-check-shield text-success fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Job thành công</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-success-jobs">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-danger"><i class="bx bx-error text-danger fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Job lỗi</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-failed-jobs">0</h3>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-primary"><i class="bx bx-file text-primary fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Số bài đã đăng</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-published-posts">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-warning"><i class="bx bx-globe text-warning fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Website đã kết nối</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-connected-websites">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-primary"><i class="bx bx-chip text-primary fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Token AI đã dùng</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-tokens-used">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title d-flex align-items-start justify-content-between">
+                      <div class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-success"><i class="bx bx-dollar-circle text-success fs-4"></i></span></div>
+                    </div>
+                    <span class="fw-semibold d-block mb-1 text-muted card-stat-title">Chi phí AI</span>
+                    <h3 class="card-title mb-2 fw-bold" id="stat-cost-used">$0.00</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row mb-4">
+              <div class="col-lg-8 col-md-12 col-12 mb-4 mb-lg-0">
+                <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 fw-bold">Biểu đồ bài viết theo ngày & Token AI usage</h5>
+                  </div>
+                  <div class="card-body">
+                    <canvas id="dailyPostsChart" style="max-height: 280px;"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-12 col-12">
+                <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 fw-bold">Trạng thái Job</h5>
+                  </div>
+                  <div class="card-body d-flex justify-content-center align-items-center">
+                    <div style="width: 100%; max-width: 250px;">
+                      <canvas id="jobStatusChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Jobs -->
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <h5 class="card-header fw-bold border-bottom">Công việc AI gần đây (Recent Jobs)</h5>
+                  <div class="table-responsive text-nowrap mobile-card-table">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Keyword</th>
+                          <th>Website</th>
+                          <th>Tiến trình</th>
+                          <th>Trạng thái</th>
+                          <th>Ngày tạo</th>
+                          <th class="text-center">Hành động</th>
+                        </tr>
+                      </thead>
+                      <tbody class="table-border-bottom-0" id="recentJobsBody">
+                        <tr><td colspan="7" class="text-center">Đang tải dữ liệu...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    function logoutAdmin() {
+      sessionStorage.removeItem('admin_logged_in');
+      window.location.href = 'login.html';
+    }
+
+    // Helper functions for badge coloring matching design specs
+    function getStatusBadge(status) {
+      switch(status) {
+        case 'pending':
+          return '<span class="badge bg-secondary">Pending</span>';
+        case 'processing':
+          return '<span class="badge bg-primary"><i class="bx bx-loader bx-spin me-1"></i>Processing</span>';
+        case 'writing':
+          return '<span class="badge" style="background-color: #8f44ad; color: #fff;"><i class="bx bx-edit bx-flashing me-1"></i>Writing</span>';
+        case 'seo_optimizing':
+          return '<span class="badge bg-warning text-dark"><i class="bx bx-check-circle bx-flashing me-1"></i>SEO</span>';
+        case 'publishing':
+          return '<span class="badge" style="background-color: #fd7e14; color: #fff;"><i class="bx bx-cloud-upload bx-fade-up me-1"></i>Publishing</span>';
+        case 'completed':
+          return '<span class="badge bg-success">Completed</span>';
+        case 'failed':
+          return '<span class="badge bg-danger">Failed</span>';
+        case 'needs_review':
+          return '<span class="badge bg-info">Needs Review</span>';
+        default:
+          return `<span class="badge bg-dark">${status}</span>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.DB_AI) {
+        console.error("Mock DB not loaded!");
+        return;
+      }
+
+      function updateDashboard() {
+        const jobs = window.DB_AI.getJobs();
+        const sites = window.DB_AI.getWebsites();
+        const settings = window.DB_AI.getSettings();
+
+        // Calculate Stats
+        const totalJobs = jobs.length;
+        const runningJobs = jobs.filter(j => ['processing', 'writing', 'seo_optimizing', 'publishing'].includes(j.status)).length;
+        const successJobs = jobs.filter(j => j.status === 'completed').length;
+        const failedJobs = jobs.filter(j => j.status === 'failed').length;
+        const publishedPosts = jobs.filter(j => j.status === 'completed' || j.status === 'publishing').length; // or count from successful publish logs
+        const connectedSites = sites.filter(s => s.connectionStatus === 'Connected').length;
+
+        // Render Stats
+        document.getElementById('stat-total-jobs').textContent = totalJobs;
+        document.getElementById('stat-running-jobs').textContent = runningJobs;
+        document.getElementById('stat-success-jobs').textContent = successJobs;
+        document.getElementById('stat-failed-jobs').textContent = failedJobs;
+        document.getElementById('stat-published-posts').textContent = publishedPosts;
+        document.getElementById('stat-connected-websites').textContent = connectedSites;
+        document.getElementById('stat-tokens-used').textContent = settings.tokensUsed.toLocaleString();
+        document.getElementById('stat-cost-used').textContent = `$${settings.costUsed.toFixed(2)}`;
+
+        // Render Recent Jobs Table
+        const recentJobsBody = document.getElementById('recentJobsBody');
+        recentJobsBody.innerHTML = '';
+
+        if (jobs.length === 0) {
+          recentJobsBody.innerHTML = '<tr><td colspan="7" class="text-center">Chưa có job nào trong hệ thống.</td></tr>';
+        } else {
+          // Sort by date descending
+          const sortedJobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          sortedJobs.slice(0, 6).forEach(j => {
+            const date = new Date(j.createdAt);
+            const timeStr = date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'});
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td data-label="ID"><strong>#${j.id}</strong></td>
+              <td data-label="Keyword"><span class="d-inline-block text-truncate" style="max-width: 250px;" title="${j.keyword}">${j.keyword}</span></td>
+              <td data-label="Website"><span class="badge bg-label-secondary">${j.websiteName}</span></td>
+              <td data-label="Tiến trình">
+                <div class="d-flex align-items-center">
+                  <div class="progress w-100 me-2" style="height: 6px;">
+                    <div class="progress-bar ${j.status === 'failed' ? 'bg-danger' : 'bg-primary'}" role="progressbar" style="width: ${j.progress}%" aria-valuenow="${j.progress}" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <small>${j.progress}%</small>
+                </div>
+              </td>
+              <td data-label="Trạng thái">${getStatusBadge(j.status)}</td>
+              <td data-label="Ngày tạo">${timeStr}</td>
+              <td data-label="Hành động" class="text-center">
+                <a href="job-detail.html?id=${j.id}" class="btn btn-sm btn-icon btn-outline-primary" title="Xem chi tiết Pipeline"><i class="bx bx-show-alt"></i></a>
+              </td>
+            `;
+            recentJobsBody.appendChild(tr);
+          });
+        }
+      }
+
+      updateDashboard();
+
+      // --- CHART 1: DAILY POSTS & TOKENS ---
+      const ctxDaily = document.getElementById('dailyPostsChart').getContext('2d');
+      
+      // Compute theme color
+      const isDarkMode = document.body.classList.contains('dark-mode');
+      const gridColor = isDarkMode ? '#44445c' : '#e9ecef';
+      const labelColor = isDarkMode ? '#a1acb8' : '#566a7f';
+
+      const dailyPostsChart = new Chart(ctxDaily, {
+        type: 'line',
+        data: {
+          labels: ['28/05', '29/05', '30/05', '01/06', '02/06', 'Hôm nay'],
+          datasets: [
+            {
+              label: 'Số bài đã đăng',
+              data: [5, 7, 3, 8, 12, 16],
+              borderColor: '#696cff',
+              backgroundColor: 'rgba(105, 108, 255, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Tokens đã dùng (k)',
+              data: [15, 22, 10, 24, 38, 52],
+              borderColor: '#03c3ec',
+              backgroundColor: 'transparent',
+              borderWidth: 2,
+              borderDash: [5, 5],
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              labels: { color: labelColor }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: gridColor },
+              ticks: { color: labelColor }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              grid: { color: gridColor },
+              ticks: { color: labelColor }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: labelColor }
+            }
+          }
+        }
+      });
+
+      // --- CHART 2: JOB STATUS ---
+      const ctxStatus = document.getElementById('jobStatusChart').getContext('2d');
+      const jobs = window.DB_AI.getJobs();
+      
+      const statusCounts = {
+        completed: jobs.filter(j => j.status === 'completed').length,
+        failed: jobs.filter(j => j.status === 'failed').length,
+        running: jobs.filter(j => ['processing', 'writing', 'seo_optimizing', 'publishing'].includes(j.status)).length,
+        pending: jobs.filter(j => j.status === 'pending').length,
+        needs_review: jobs.filter(j => j.status === 'needs_review').length
+      };
+
+      const jobStatusChart = new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+          labels: ['Completed', 'Failed', 'Running', 'Pending', 'Needs Review'],
+          datasets: [{
+            data: [
+              statusCounts.completed,
+              statusCounts.failed,
+              statusCounts.running,
+              statusCounts.pending,
+              statusCounts.needs_review
+            ],
+            backgroundColor: [
+              '#198754', // green
+              '#dc3545', // red
+              '#0d6efd', // blue
+              '#6c757d', // grey
+              '#0dcaf0'  // cyan
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: labelColor }
+            }
+          },
+          cutout: '65%'
+        }
+      });
+
+      // Simple theme-change chart update listener
+      document.querySelector('.theme-toggle-btn').addEventListener('click', () => {
+        setTimeout(() => {
+          const freshIsDarkMode = document.body.classList.contains('dark-mode');
+          const freshGridColor = freshIsDarkMode ? '#44445c' : '#e9ecef';
+          const freshLabelColor = freshIsDarkMode ? '#a1acb8' : '#566a7f';
+
+          dailyPostsChart.options.scales.x.grid.color = freshGridColor;
+          dailyPostsChart.options.scales.x.ticks.color = freshLabelColor;
+          dailyPostsChart.options.scales.y.grid.color = freshGridColor;
+          dailyPostsChart.options.scales.y.ticks.color = freshLabelColor;
+          dailyPostsChart.options.legend.labels.color = freshLabelColor;
+          dailyPostsChart.update();
+
+          jobStatusChart.options.plugins.legend.labels.color = freshLabelColor;
+          jobStatusChart.update();
+        }, 50);
+      });
+    });
+  </script>
+</body>
+</html>

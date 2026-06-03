@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Job Nội Dung - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+    #statusFilterNav::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item active" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Job AI Tự Động</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+              <h4 class="fw-bold mb-0 text-muted text-nowrap"><i class="bx bx-bot me-2"></i>Danh sách Job AI</h4>
+              <button class="btn btn-primary text-nowrap" onclick="createNewJobModal()"><i class="bx bx-plus me-1"></i>Thêm Job mới</button>
+            </div>
+
+            <!-- Filters & Search Bar -->
+            <div class="card mb-4">
+              <div class="card-body py-3">
+                <div class="row g-3 align-items-center">
+                  <!-- Lọc trạng thái tabs -->
+                  <div class="col-lg-8 col-md-12 col-12">
+                    <ul class="nav nav-pills d-flex flex-wrap" id="statusFilterNav">
+                      <li class="nav-item"><button class="nav-link active py-1.5 px-2 px-sm-3 me-1 me-sm-2 text-nowrap" data-status="all">Tất cả</button></li>
+                      <li class="nav-item"><button class="nav-link py-1.5 px-2 px-sm-3 me-1 me-sm-2 text-nowrap" data-status="running">Đang chạy</button></li>
+                      <li class="nav-item"><button class="nav-link py-1.5 px-2 px-sm-3 me-1 me-sm-2 text-nowrap" data-status="completed">Thành công</button></li>
+                      <li class="nav-item"><button class="nav-link py-1.5 px-2 px-sm-3 me-1 me-sm-2 text-nowrap" data-status="failed">Lỗi</button></li>
+                      <li class="nav-item"><button class="nav-link py-1.5 px-2 px-sm-3 text-nowrap" data-status="needs_review">Cần duyệt</button></li>
+                    </ul>
+                  </div>
+                  <!-- Thanh tìm kiếm -->
+                  <div class="col-lg-4 col-md-12 col-12 ms-auto">
+                    <div class="input-group input-group-merge">
+                      <span class="input-group-text"><i class="bx bx-search"></i></span>
+                      <input type="text" class="form-control" id="searchInput" placeholder="Tìm kiếm theo Keyword..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job List Table -->
+            <div class="card">
+              <div class="table-responsive text-nowrap mobile-card-table">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Keyword chính</th>
+                      <th>Website WordPress</th>
+                      <th>Ngôn ngữ</th>
+                      <th>Tiến trình</th>
+                      <th>Trạng thái</th>
+                      <th>Publish Mode</th>
+                      <th>Ngày tạo</th>
+                      <th class="text-center">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jobsTableBody">
+                    <tr><td colspan="9" class="text-center">Đang tải danh sách job...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Modal Thêm Job Mới -->
+  <div class="modal fade" id="addJobModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="bx bx-plus-circle text-primary me-2"></i>Thêm Job AI mới</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="addJobForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Từ khóa chính (Keyword)</label>
+              <input type="text" class="form-control" id="jobKeyword" placeholder="Nhập từ khóa chính để AI viết bài..." required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Từ khóa phụ (ngăn cách bằng dấu phẩy)</label>
+              <input type="text" class="form-control" id="jobKeywordSecondary" placeholder="Ví dụ: hướng dẫn, mẹo tối ưu..." />
+            </div>
+            <div class="row">
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Chọn Website WordPress</label>
+                <select class="form-select" id="jobWebsiteSelect" required></select>
+              </div>
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Ngôn ngữ bài viết</label>
+                <select class="form-select" id="jobLanguage" required>
+                  <option value="Tiếng Việt">Tiếng Việt</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Loại bài viết</label>
+                <select class="form-select" id="jobPostType" required>
+                  <option value="Bài viết Blog">Bài viết Blog</option>
+                  <option value="Hướng dẫn">Hướng dẫn</option>
+                  <option value="Đánh giá sản phẩm">Đánh giá sản phẩm</option>
+                </select>
+              </div>
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Giọng điệu (Tone)</label>
+                <select class="form-select" id="jobTone" required>
+                  <option value="Chuyên nghiệp">Chuyên nghiệp</option>
+                  <option value="Thân thiện">Thân thiện</option>
+                  <option value="Trang trọng">Trang trọng</option>
+                  <option value="Sáng tạo">Sáng tạo</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Chế độ xuất bản (Publish Mode)</label>
+              <select class="form-select" id="jobPublishMode" required>
+                <option value="Auto">Auto (Tự động đăng ngay sau khi viết)</option>
+                <option value="Manual">Manual (Cần Admin phê duyệt lại)</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-top pt-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+            <button type="submit" class="btn btn-primary"><i class="bx bx-rocket me-1"></i>Khởi chạy Job</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="jobToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã thực hiện thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let addJobModalObj = null;
+
+    function getStatusBadge(status) {
+      switch(status) {
+        case 'pending': return '<span class="badge bg-secondary">pending</span>';
+        case 'processing': return '<span class="badge bg-primary"><i class="bx bx-loader bx-spin me-1"></i>processing</span>';
+        case 'writing': return '<span class="badge" style="background-color: #8f44ad; color: #fff;"><i class="bx bx-edit bx-flashing me-1"></i>writing</span>';
+        case 'seo_optimizing': return '<span class="badge bg-warning text-dark"><i class="bx bx-check-circle bx-flashing me-1"></i>seo_optimizing</span>';
+        case 'publishing': return '<span class="badge" style="background-color: #fd7e14; color: #fff;"><i class="bx bx-cloud-upload bx-fade-up me-1"></i>publishing</span>';
+        case 'completed': return '<span class="badge bg-success">completed</span>';
+        case 'failed': return '<span class="badge bg-danger">failed</span>';
+        case 'needs_review': return '<span class="badge bg-info">needs_review</span>';
+        default: return `<span class="badge bg-dark">${status}</span>`;
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('jobToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('jobsTableBody');
+      tbody.innerHTML = '';
+      
+      const jobs = window.DB_AI.getJobs();
+      
+      // Filter logic
+      let filteredJobs = jobs;
+      
+      if (activeFilter === 'running') {
+        filteredJobs = jobs.filter(j => ['processing', 'writing', 'seo_optimizing', 'publishing'].includes(j.status));
+      } else if (activeFilter !== 'all') {
+        filteredJobs = jobs.filter(j => j.status === activeFilter);
+      }
+      
+      // Search filter
+      if (searchQuery) {
+        filteredJobs = filteredJobs.filter(j => j.keyword.toLowerCase().includes(searchQuery.toLowerCase()));
+      }
+      
+      // Sort by creation date descending
+      filteredJobs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      
+      if (filteredJobs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center text-muted">Không tìm thấy Job nào phù hợp.</td></tr>';
+        return;
+      }
+      
+      filteredJobs.forEach(j => {
+        const date = new Date(j.createdAt);
+        const timeStr = date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'});
+        
+        const isRunning = ['processing', 'writing', 'seo_optimizing', 'publishing'].includes(j.status);
+        const canApprove = j.status === 'needs_review';
+        const canRetry = j.status === 'failed';
+        
+        const tr = document.createElement('tr');
+        tr.id = `job-row-${j.id}`;
+        tr.innerHTML = `
+          <td data-label="ID"><strong>#${j.id}</strong></td>
+          <td data-label="Keyword"><span class="d-inline-block text-truncate fw-bold" style="max-width: 250px;" title="${j.keyword}">${j.keyword}</span></td>
+          <td data-label="Website"><span class="badge bg-label-secondary">${j.websiteName}</span></td>
+          <td data-label="Ngôn ngữ">${j.language}</td>
+          <td data-label="Tiến trình">
+            <div class="d-flex align-items-center">
+              <div class="progress w-100 me-2" style="height: 6px;">
+                <div class="progress-bar ${j.status === 'failed' ? 'bg-danger' : 'bg-primary'}" id="bar-${j.id}" role="progressbar" style="width: ${j.progress}%" aria-valuenow="${j.progress}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <small id="text-prog-${j.id}">${j.progress}%</small>
+            </div>
+          </td>
+          <td data-label="Trạng thái" id="status-container-${j.id}">${getStatusBadge(j.status)}</td>
+          <td data-label="Chế độ">
+            <span class="badge ${j.publishMode === 'Auto' ? 'bg-label-primary' : 'bg-label-warning'}">${j.publishMode}</span>
+          </td>
+          <td data-label="Ngày tạo">${timeStr}</td>
+          <td data-label="Thao tác" class="text-center">
+            <div class="dropdown">
+              <button class="btn btn-sm btn-icon btn-outline-secondary dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item text-primary" href="job-detail.html?id=${j.id}"><i class="bx bx-show-alt me-2"></i>Xem chi tiết</a></li>
+                ${canRetry ? `<li><a class="dropdown-item text-warning" href="javascript:void(0);" onclick="retryJob(${j.id})"><i class="bx bx-redo me-2"></i>Retry</a></li>` : ''}
+                ${canApprove ? `<li><a class="dropdown-item text-success" href="javascript:void(0);" onclick="approveJob(${j.id})"><i class="bx bx-check-circle me-2"></i>Approve</a></li>` : ''}
+                ${canApprove ? `<li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="rejectJob(${j.id})"><i class="bx bx-x-circle me-2"></i>Reject</a></li>` : ''}
+                <li><div class="dropdown-divider"></div></li>
+                <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="deleteJob(${j.id})"><i class="bx bx-trash me-2"></i>Xóa</a></li>
+              </ul>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function createNewJobModal() {
+      // Load WordPress Websites into select list
+      const sites = window.DB_AI.getWebsites();
+      const select = document.getElementById('jobWebsiteSelect');
+      select.innerHTML = '';
+      
+      if(sites.length === 0) {
+        select.innerHTML = '<option value="">(Không có website nào, vui lòng thêm website trước)</option>';
+      } else {
+        sites.forEach(s => {
+          select.innerHTML += `<option value="${s.id}">${s.name} (${s.url})</option>`;
+        });
+      }
+
+      addJobModalObj.show();
+    }
+
+    // Quick Actions
+    function retryJob(id) {
+      showToast("Đang khởi chạy lại Job...", "info");
+      window.DB_AI.simulateQueueJob(id, (updatedJob) => {
+        renderTable();
+        if (updatedJob.status === 'completed') {
+          showToast(`Job #${id} hoàn thành và đăng WordPress thành công!`, "success");
+        } else if (updatedJob.status === 'failed') {
+          showToast(`Job #${id} bị thất bại! Lỗi: ${updatedJob.error}`, "danger");
+        }
+      });
+      renderTable();
+    }
+
+    function approveJob(id) {
+      const job = window.DB_AI.getJob(id);
+      if(job) {
+        job.status = 'completed';
+        job.progress = 100;
+        if (job.pipelineSteps) {
+          job.pipelineSteps.forEach(s => s.status = 'success');
+        }
+        window.DB_AI.saveJob(job);
+        
+        // Log WP publishing success
+        window.DB_AI.addPublishLog({
+          jobId: job.id,
+          website: job.websiteName,
+          endpoint: '/wp-json/wp/v2/posts',
+          httpStatus: 201,
+          error: ''
+        });
+
+        showToast("Phê duyệt và xuất bản lên WordPress thành công!", "success");
+        renderTable();
+      }
+    }
+
+    function rejectJob(id) {
+      const job = window.DB_AI.getJob(id);
+      if(job) {
+        job.status = 'failed';
+        job.error = 'Bài viết bị từ chối bởi Admin.';
+        if (job.pipelineSteps) {
+          job.pipelineSteps.forEach(s => {
+            if (s.name === 'Đăng WordPress') s.status = 'failed';
+          });
+        }
+        window.DB_AI.saveJob(job);
+        showToast("Đã từ chối đăng bài viết.", "danger");
+        renderTable();
+      }
+    }
+
+    function deleteJob(id) {
+      if (confirm(`Bạn có chắc muốn xóa Job #${id}?`)) {
+        window.DB_AI.deleteJob(id);
+        showToast("Đã xóa Job thành công.", "success");
+        renderTable();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      addJobModalObj = new bootstrap.Modal(document.getElementById('addJobModal'));
+      
+      renderTable();
+
+      // Hook search filter
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      // Hook filter tabs click events
+      document.querySelectorAll('#statusFilterNav button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('#statusFilterNav button').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          activeFilter = e.target.getAttribute('data-status');
+          renderTable();
+        });
+      });
+
+      // Submit Form to Add Job
+      document.getElementById('addJobForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const keyword = document.getElementById('jobKeyword').value.trim();
+        const keywordSec = document.getElementById('jobKeywordSecondary').value.trim();
+        const siteId = document.getElementById('jobWebsiteSelect').value;
+        const lang = document.getElementById('jobLanguage').value;
+        const postType = document.getElementById('jobPostType').value;
+        const tone = document.getElementById('jobTone').value;
+        const mode = document.getElementById('jobPublishMode').value;
+        
+        if(!siteId) {
+          alert('Vui lòng cấu hình website trước khi tạo job.');
+          return;
+        }
+
+        const sites = window.DB_AI.getWebsites();
+        const targetSite = sites.find(s => s.id == siteId);
+
+        const newJob = {
+          id: Date.now(),
+          keyword: keyword,
+          keywordSecondary: keywordSec,
+          websiteId: parseInt(siteId),
+          websiteName: targetSite ? targetSite.name : 'Unknown Site',
+          language: lang,
+          postType: postType,
+          tone: tone,
+          status: 'pending',
+          publishMode: mode,
+          progress: 0,
+          createdAt: new Date().toISOString(),
+          pipelineSteps: [
+            { name: 'Phân tích keyword', status: 'pending' },
+            { name: 'Tạo outline', status: 'pending' },
+            { name: 'Viết bài', status: 'pending' },
+            { name: 'SEO optimize', status: 'pending' },
+            { name: 'Convert HTML', status: 'pending' },
+            { name: 'Upload ảnh', status: 'pending' },
+            { name: 'Đăng WordPress', status: 'pending' }
+          ]
+        };
+
+        window.DB_AI.saveJob(newJob);
+        addJobModalObj.hide();
+        document.getElementById('addJobForm').reset();
+        
+        showToast("Đã khởi chạy Job thành công!", "success");
+        renderTable();
+
+        // Run automated pipeline simulation for newly created job
+        window.DB_AI.simulateQueueJob(newJob.id, (updatedJob) => {
+          renderTable();
+          if (updatedJob.status === 'completed') {
+            showToast(`Job: "${updatedJob.keyword}" hoàn thành và đăng WordPress thành công!`, "success");
+          } else if (updatedJob.status === 'failed') {
+            showToast(`Job: "${updatedJob.keyword}" bị thất bại! Lỗi: ${updatedJob.error}`, "danger");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

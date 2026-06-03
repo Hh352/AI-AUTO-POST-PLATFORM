@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Log Publish - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item active" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Nhật Ký WordPress API Request</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 class="fw-bold mb-0 text-muted"><i class="bx bx-log-in-circle me-2"></i>Publishing Logs</h4>
+              <button class="btn btn-outline-danger" onclick="clearPublishLogs()"><i class="bx bx-trash me-1"></i>Xóa nhật ký</button>
+            </div>
+
+            <!-- Publish logs card -->
+            <div class="card">
+              <div class="table-responsive text-nowrap mobile-card-table">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Job ID</th>
+                      <th>Website WordPress</th>
+                      <th>Endpoint API</th>
+                      <th>HTTP Status</th>
+                      <th>Lỗi trả về (nếu có)</th>
+                      <th>Thời gian tạo</th>
+                      <th class="text-center">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody id="publishLogsTableBody">
+                    <tr><td colspan="8" class="text-center">Đang tải nhật ký xuất bản...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Modal Request / Response JSON -->
+  <div class="modal fade" id="payloadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="bx bx-code-alt text-primary me-2"></i>WordPress REST API Payload</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6 col-12 mb-3">
+              <h6 class="fw-bold">JSON Request</h6>
+              <pre class="bg-light p-3 rounded text-dark dark-mode-bg-dark border" id="requestCode" style="max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 11px;"></pre>
+            </div>
+            <div class="col-md-6 col-12">
+              <h6 class="fw-bold">JSON Response</h6>
+              <pre class="bg-light p-3 rounded text-dark dark-mode-bg-dark border" id="responseCode" style="max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 11px;"></pre>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top pt-3">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="pubToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã thực hiện thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    let payloadModalObj = null;
+
+    function getStatusBadge(status) {
+      if (status >= 200 && status < 300) {
+        return `<span class="badge bg-success">${status} Success</span>`;
+      } else {
+        return `<span class="badge bg-danger">${status} Error</span>`;
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('pubToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById('publishLogsTableBody');
+      tbody.innerHTML = '';
+      
+      const logs = window.DB_AI.getPublishLogs();
+      if(logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">Chưa ghi nhận logs đăng bài nào.</td></tr>';
+        return;
+      }
+
+      logs.forEach(l => {
+        const date = new Date(l.createdAt);
+        const timeStr = date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'});
+        
+        const isError = l.httpStatus < 200 || l.httpStatus >= 300;
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="ID"><strong>#${l.id}</strong></td>
+          <td data-label="Job ID"><a href="job-detail.html?id=${l.jobId}" class="fw-bold">Job #${l.jobId}</a></td>
+          <td data-label="Website"><span class="badge bg-label-secondary">${l.website}</span></td>
+          <td data-label="Endpoint API"><code>${l.endpoint}</code></td>
+          <td data-label="HTTP Status">${getStatusBadge(l.httpStatus)}</td>
+          <td data-label="Lỗi trả về"><span class="text-danger small fw-bold">${l.error || '-'}</span></td>
+          <td data-label="Thời gian tạo">${timeStr}</td>
+          <td data-label="Thao tác" class="text-center">
+            <button class="btn btn-sm btn-icon btn-outline-primary me-1" onclick="viewPayload('${l.id}')" title="Xem Request/Response"><i class="bx bx-show"></i></button>
+            ${isError ? `<button class="btn btn-sm btn-icon btn-outline-warning" onclick="retryPublish('${l.id}')" title="Retry Publish"><i class="bx bx-redo"></i></button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function viewPayload(logId) {
+      const logs = window.DB_AI.getPublishLogs();
+      const l = logs.find(x => x.id == logId);
+      if(l) {
+        // Formulate mock request and response payload
+        const reqObj = {
+          title: "Bài viết mẫu cho Job #" + l.jobId,
+          content: "<!-- Generated HTML content from AI -->",
+          status: "publish",
+          categories: [2],
+          meta: {
+            rank_math_title: "Bài viết mẫu chuẩn SEO",
+            rank_math_description: "Meta description của bài viết."
+          }
+        };
+
+        let resObj = {};
+        if (l.httpStatus >= 200 && l.httpStatus < 300) {
+          resObj = {
+            id: Math.floor(Math.random() * 1000) + 12000,
+            date: new Date().toISOString(),
+            slug: "bai-viet-mau-seo",
+            link: l.website + "/bai-viet-mau-seo",
+            status: "publish",
+            type: "post"
+          };
+        } else {
+          resObj = {
+            code: "rest_cannot_create",
+            message: l.error || "Sorry, you are not allowed to create posts as this user.",
+            data: { status: l.httpStatus }
+          };
+        }
+
+        document.getElementById('requestCode').textContent = JSON.stringify(reqObj, null, 2);
+        document.getElementById('responseCode').textContent = JSON.stringify(resObj, null, 2);
+        
+        payloadModalObj.show();
+      }
+    }
+
+    function retryPublish(logId) {
+      showToast("Đang thực hiện đẩy lại bài viết lên WordPress...", "info");
+      window.DB_AI.retryPublish(logId, (success) => {
+        if(success) {
+          showToast("Đăng lại bài viết thành công!", "success");
+          renderLogs();
+        } else {
+          showToast("Không tìm thấy thông tin log hoặc API WordPress phản hồi lỗi.", "danger");
+        }
+      });
+    }
+
+    function clearPublishLogs() {
+      if(confirm("Bạn có chắc chắn muốn xóa toàn bộ lịch sử đăng bài WordPress không?")) {
+        localStorage.removeItem('ai_post_publish_logs');
+        showToast("Đã xóa sạch nhật ký xuất bản.", "success");
+        renderLogs();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      payloadModalObj = new bootstrap.Modal(document.getElementById('payloadModal'));
+      renderLogs();
+    });
+  </script>
+</body>
+</html>

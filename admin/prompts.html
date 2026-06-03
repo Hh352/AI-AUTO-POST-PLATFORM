@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Prompt AI - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+    .prompt-textarea {
+      resize: vertical;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item active" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Prompt AI Động</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <h4 class="fw-bold pb-2 mb-4 border-bottom text-muted">
+              <i class="bx bx-terminal me-2"></i>Cấu hình Prompt
+            </h4>
+
+            <div class="row">
+              <!-- Left: Prompts List -->
+              <div class="col-xl-6 col-lg-6 col-md-12 mb-4">
+                <div class="card h-100">
+                  <h5 class="card-header fw-bold">Danh sách Prompt có sẵn</h5>
+                  <div class="table-responsive text-nowrap mobile-card-table">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Tên Prompt</th>
+                          <th>Ngành nghề</th>
+                          <th>Ngôn ngữ</th>
+                          <th>Kích hoạt</th>
+                          <th class="text-center">Thao tác</th>
+                        </tr>
+                      </thead>
+                      <tbody id="promptTableBody">
+                        <tr><td colspan="6" class="text-center">Đang tải danh sách prompt...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Form add/edit prompt -->
+              <div class="col-xl-6 col-lg-6 col-md-12 mb-4">
+                <div class="card h-100">
+                  <div class="card-header border-bottom py-3">
+                    <h5 class="card-title fw-bold mb-0" id="formTitle">Thêm Prompt AI mới</h5>
+                  </div>
+                  <form id="promptForm">
+                    <input type="hidden" id="promptId" />
+                    <div class="card-body py-4">
+                      
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Tên Prompt</label>
+                        <input type="text" class="form-control" id="promptName" placeholder="Ví dụ: Viết bài SEO du lịch" required />
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6 col-12 mb-3">
+                          <label class="form-label fw-bold">Ngành nghề</label>
+                          <input type="text" class="form-control" id="promptNiche" placeholder="Công nghệ, Du lịch..." required />
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                          <label class="form-label fw-bold">Ngôn ngữ</label>
+                          <select class="form-select" id="promptLanguage">
+                            <option value="Tiếng Việt">Tiếng Việt</option>
+                            <option value="English">English</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">System Prompt</label>
+                        <textarea class="form-control prompt-textarea" id="promptSystem" rows="4" placeholder="Vai trò của AI (ví dụ: Bạn là nhà báo, chuyên gia ẩm thực...)" required></textarea>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">User Prompt</label>
+                        <textarea class="form-control prompt-textarea" id="promptUser" rows="5" placeholder="Yêu cầu viết bài, dùng biến {keyword} để hệ thống chèn từ khóa tự động." required></textarea>
+                      </div>
+
+                      <div class="mb-0">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="promptActive" />
+                          <label class="form-check-label fw-bold" for="promptActive">Kích hoạt làm Prompt mặc định</label>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="card-footer border-top py-3 d-flex justify-content-end gap-2">
+                      <button type="button" class="btn btn-outline-secondary" id="btnCancelEdit" style="display: none;" onclick="cancelEdit()">
+                        Hủy
+                      </button>
+                      <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        <i class="bx bx-save me-1"></i>Thêm Prompt
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="promptToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã thực hiện thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    function logoutAdmin() {
+      sessionStorage.removeItem('admin_logged_in');
+      window.location.href = 'login.html';
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('promptToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function renderPrompts() {
+      const tbody = document.getElementById('promptTableBody');
+      tbody.innerHTML = '';
+      
+      const prompts = window.DB_AI.getPrompts();
+      if(prompts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Chưa cấu hình Prompt nào.</td></tr>';
+        return;
+      }
+
+      prompts.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="ID"><strong>#${p.id}</strong></td>
+          <td data-label="Tên Prompt" class="fw-bold text-truncate" style="max-width: 150px;" title="${p.name}">${p.name}</td>
+          <td data-label="Ngành nghề"><span class="badge bg-label-secondary">${p.niche}</span></td>
+          <td data-label="Ngôn ngữ">${p.language}</td>
+          <td data-label="Kích hoạt">
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleActive(${p.id}, this.checked)">
+            </div>
+          </td>
+          <td data-label="Thao tác" class="text-center">
+            <button class="btn btn-sm btn-icon btn-outline-primary me-1" onclick="editPrompt(${p.id})" title="Sửa"><i class="bx bx-edit-alt"></i></button>
+            <button class="btn btn-sm btn-icon btn-outline-danger" onclick="deletePrompt(${p.id})" title="Xóa"><i class="bx bx-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleActive(id, isChecked) {
+      const prompts = window.DB_AI.getPrompts();
+      const p = prompts.find(x => x.id == id);
+      if(p) {
+        p.active = isChecked;
+        window.DB_AI.savePrompt(p);
+        showToast(isChecked ? `Đã kích hoạt Prompt "${p.name}" làm mặc định.` : `Đã hủy kích hoạt Prompt "${p.name}".`, "success");
+        renderPrompts();
+        cancelEdit();
+      }
+    }
+
+    function editPrompt(id) {
+      const prompts = window.DB_AI.getPrompts();
+      const p = prompts.find(x => x.id == id);
+      if(p) {
+        document.getElementById('promptId').value = p.id;
+        document.getElementById('promptName').value = p.name;
+        document.getElementById('promptNiche').value = p.niche;
+        document.getElementById('promptLanguage').value = p.language;
+        document.getElementById('promptSystem').value = p.systemPrompt;
+        document.getElementById('promptUser').value = p.userPrompt;
+        document.getElementById('promptActive').checked = p.active;
+
+        document.getElementById('formTitle').textContent = 'Sửa Prompt AI';
+        document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-check me-1"></i>Cập nhật';
+        document.getElementById('btnCancelEdit').style.display = 'inline-block';
+      }
+    }
+
+    function cancelEdit() {
+      document.getElementById('promptForm').reset();
+      document.getElementById('promptId').value = '';
+      document.getElementById('formTitle').textContent = 'Thêm Prompt AI mới';
+      document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-save me-1"></i>Thêm Prompt';
+      document.getElementById('btnCancelEdit').style.display = 'none';
+    }
+
+    function deletePrompt(id) {
+      if(confirm("Bạn có chắc chắn muốn xóa Prompt này?")) {
+        window.DB_AI.deletePrompt(id);
+        showToast("Đã xóa Prompt thành công.", "success");
+        renderPrompts();
+        cancelEdit();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPrompts();
+
+      // Submit form
+      document.getElementById('promptForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const promptId = document.getElementById('promptId').value;
+        const name = document.getElementById('promptName').value.trim();
+        const niche = document.getElementById('promptNiche').value.trim();
+        const lang = document.getElementById('promptLanguage').value;
+        const system = document.getElementById('promptSystem').value.trim();
+        const userPrompt = document.getElementById('promptUser').value.trim();
+        const active = document.getElementById('promptActive').checked;
+
+        const newPrompt = {
+          name: name,
+          niche: niche,
+          language: lang,
+          systemPrompt: system,
+          userPrompt: userPrompt,
+          active: active
+        };
+
+        if (promptId) {
+          newPrompt.id = parseInt(promptId);
+        }
+
+        window.DB_AI.savePrompt(newPrompt);
+        showToast(promptId ? "Cập nhật Prompt thành công!" : "Đã thêm Prompt mới thành công!", "success");
+        
+        renderPrompts();
+        cancelEdit();
+      });
+    });
+  </script>
+</body>
+</html>

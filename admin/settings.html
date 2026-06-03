@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Cấu hình - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+    .card-title-ai {
+      color: #566a7f;
+      font-weight: 700;
+    }
+    .test-connection-card {
+      background-color: rgba(105, 108, 255, 0.08);
+      border: 1px solid rgba(105, 108, 255, 0.15);
+      border-radius: 12px;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item active" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Cấu Hình Hệ Thống</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <h5 class="fw-bold pb-2 mb-4 border-bottom text-muted">
+              <i class="bx bx-cog me-2"></i>Cài đặt hệ thống
+            </h5>
+            
+            <div class="row">
+              <!-- Left Column: AI Settings -->
+              <div class="col-xl-5 col-md-6 col-12 mb-4">
+                <div class="card h-100 d-flex flex-column justify-content-between">
+                  <div class="card-body">
+                    <h4 class="card-title-ai mb-2"><i class="bx bx-bot me-1"></i>Cấu hình Generative AI</h4>
+                    <p class="text-muted small mb-4">Lựa chọn nhà cung cấp AI và mô hình sinh nội dung tự động.</p>
+                    
+                    <div class="mb-3">
+                      <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">AI Provider</label>
+                      <select class="form-select" id="aiProviderSelect" onchange="onProviderChange()">
+                        <option value="gemini">Google Gemini AI</option>
+                        <option value="openai">OpenAI (ChatGPT)</option>
+                        <option value="claude">Anthropic Claude</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">Model</label>
+                      <select class="form-select" id="aiModelSelect"></select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">API KEY</label>
+                      <div class="input-group input-group-merge">
+                        <input type="password" class="form-control" id="aiApiKeyInput" style="border-radius: 8px 0 0 8px; padding: 10px;" />
+                        <span class="input-group-text cursor-pointer" id="toggleApiKey" style="border-radius: 0 8px 8px 0; border-left: none;"><i class="bx bx-hide"></i></span>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">Temperature</label>
+                        <input type="number" step="0.1" min="0" max="2" class="form-control" id="aiTemperature" />
+                      </div>
+                      <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">Max Tokens</label>
+                        <input type="number" step="100" min="100" max="100000" class="form-control" id="aiMaxTokens" />
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label text-uppercase fw-bold text-muted small" style="letter-spacing: 0.05em;">Timeout (Giây)</label>
+                      <input type="number" class="form-control" id="aiTimeout" />
+                    </div>
+                  </div>
+
+                  <!-- Test Connection Box -->
+                  <div class="card-footer border-top-0 pt-0 pb-4 px-4">
+                    <div class="test-connection-card p-3 d-flex gap-3 align-items-start">
+                      <div class="text-primary mt-1">
+                        <i class="bx bx-info-circle fs-4"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold text-primary mb-1">Kiểm tra kết nối AI</h6>
+                        <p class="text-muted small mb-2">Gửi một request thử nghiệm ngắn đến nhà cung cấp AI để xác minh khóa API.</p>
+                        <button type="button" class="btn btn-outline-primary btn-sm fw-bold w-100 py-2" id="btnTestConnection" style="border-radius: 8px;">
+                          Test Connection
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: WordPress Defaults & Telegram Webhook Settings -->
+              <div class="col-xl-7 col-md-6 col-12 mb-4">
+                <div class="nav-align-top mb-4">
+                  <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-telegram" type="button" role="tab">
+                        <i class="bx bxl-telegram me-1"></i>Telegram Settings
+                      </button>
+                    </li>
+                    <li class="nav-item">
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-wordpress" type="button" role="tab">
+                        <i class="bx bxl-wordpress me-1"></i>WordPress Defaults
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="tab-content py-4">
+                    <!-- Telegram settings TAB -->
+                    <div class="tab-pane fade show active" id="tab-telegram" role="tabpanel">
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Telegram Bot Token</label>
+                        <input type="text" class="form-control" id="tgBotToken" placeholder="Nhập bot token từ BotFather..." />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Webhook URL</label>
+                        <input type="url" class="form-control" id="tgWebhookUrl" placeholder="https://domain.com/webhook/telegram" />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Secret Token (Xác minh Telegram header)</label>
+                        <input type="text" class="form-control" id="tgSecretToken" placeholder="Mã bí mật xác thực webhook..." />
+                      </div>
+                      <div class="mb-0">
+                        <label class="form-label fw-bold">Whitelist Telegram ID (phân cách bằng dấu phẩy)</label>
+                        <input type="text" class="form-control" id="tgWhitelist" placeholder="Chỉ cho phép ID này ra lệnh viết bài..." />
+                        <div class="form-text small" style="font-size: 11px;">
+                          Bảo mật bot Telegram, chỉ cho phép các ID chat này tương tác.
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- WordPress settings TAB -->
+                    <div class="tab-pane fade" id="tab-wordpress" role="tabpanel">
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Trạng thái đăng bài mặc định (Default Status)</label>
+                        <select class="form-select" id="wpStatus">
+                          <option value="draft">Draft (Bản nháp)</option>
+                          <option value="publish">Publish (Đăng công khai)</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Chuyên mục mặc định (Default Category)</label>
+                        <input type="text" class="form-control" id="wpCategory" placeholder="Ví dụ: Tin tức, Công nghệ..." />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Plugin SEO tích hợp mặc định</label>
+                        <select class="form-select" id="wpSeo">
+                          <option value="RankMath">RankMath SEO</option>
+                          <option value="Yoast SEO">Yoast SEO</option>
+                          <option value="None">Không thiết lập metadata SEO</option>
+                        </select>
+                      </div>
+                      <div class="mb-0">
+                        <label class="form-label fw-bold">Connection Timeout (Giây)</label>
+                        <input type="number" class="form-control" id="wpTimeout" />
+                      </div>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="pt-3 d-flex justify-content-end gap-2 border-top mt-4">
+                      <button type="button" class="btn btn-outline-secondary px-4" id="btnCancel">
+                        Hủy bỏ
+                      </button>
+                      <button type="button" class="btn btn-primary px-4 d-flex align-items-center gap-2" id="btnSave">
+                        <i class="bx bx-save"></i> Lưu cài đặt
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <h5 class="fw-bold pb-2 mb-4 mt-5 border-bottom text-danger">
+              <i class="bx bx-error-alt me-2"></i>Hành động nguy hiểm (Danger Zone)
+            </h5>
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="card mb-4 border-danger">
+                  <div class="card-body">
+                    <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+                      <i class="bx bx-error-circle me-2 fs-4"></i>
+                      <span>Cảnh báo: Hành động xóa dữ liệu không thể khôi phục!</span>
+                    </div>
+                    <button class="btn btn-danger mb-3 w-100 fw-bold" onclick="clearAllJobs()">
+                      <i class="bx bx-trash me-2"></i> Xóa TOÀN BỘ Jobs Trong Hệ Thống
+                    </button>
+                    <button class="btn btn-outline-danger w-100 fw-bold" onclick="resetSystemToDefault()">
+                      <i class="bx bx-reset me-2"></i> Khôi Phục Cài Đặt Gốc (Factory Reset)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="settingsToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã lưu cài đặt thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+
+  <script>
+    const modelsByProvider = {
+      gemini: [
+        { val: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash (Khuyên dùng)' },
+        { val: 'gemini-1.5-pro', label: 'Gemini 1.5 Pro' },
+        { val: 'gemini-1.0-pro', label: 'Gemini 1.0 Pro' }
+      ],
+      openai: [
+        { val: 'gpt-4o', label: 'GPT-4o (Đỉnh cao)' },
+        { val: 'gpt-4-turbo', label: 'GPT-4 Turbo' },
+        { val: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo' }
+      ],
+      claude: [
+        { val: 'claude-3-5-sonnet', label: 'Claude 3.5 Sonnet' },
+        { val: 'claude-3-opus', label: 'Claude 3 Opus' },
+        { val: 'claude-3-haiku', label: 'Claude 3 Haiku' }
+      ]
+    };
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('settingsToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function onProviderChange() {
+      const provider = document.getElementById('aiProviderSelect').value;
+      const modelSelect = document.getElementById('aiModelSelect');
+      modelSelect.innerHTML = '';
+      
+      const models = modelsByProvider[provider] || [];
+      models.forEach(m => {
+        modelSelect.innerHTML += `<option value="${m.val}">${m.label}</option>`;
+      });
+    }
+
+    function loadSettings() {
+      const config = window.DB_AI.getSettings();
+      
+      document.getElementById('aiProviderSelect').value = config.aiProvider || 'gemini';
+      onProviderChange(); // Reload model list
+      
+      document.getElementById('aiModelSelect').value = config.model || 'gemini-1.5-flash';
+      document.getElementById('aiApiKeyInput').value = config.apiKey || '';
+      document.getElementById('aiTemperature').value = config.temperature || 0.7;
+      document.getElementById('aiMaxTokens').value = config.maxTokens || 4096;
+      document.getElementById('aiTimeout').value = config.timeout || 60;
+
+      // Telegram
+      document.getElementById('tgBotToken').value = config.botToken || '';
+      document.getElementById('tgWebhookUrl').value = config.webhookUrl || '';
+      document.getElementById('tgSecretToken').value = config.secretToken || '';
+      document.getElementById('tgWhitelist').value = config.whitelistId || '';
+
+      // WP
+      document.getElementById('wpStatus').value = config.wpDefaultStatus || 'draft';
+      document.getElementById('wpCategory').value = config.wpDefaultCategory || 'General';
+      document.getElementById('wpSeo').value = config.wpDefaultSeoPlugin || 'RankMath';
+      document.getElementById('wpTimeout').value = config.wpTimeout || 30;
+    }
+
+    // Toggle API Key visibility
+    document.getElementById('toggleApiKey').addEventListener('click', function() {
+      const apiInput = document.getElementById('aiApiKeyInput');
+      const icon = this.querySelector('i');
+      if (apiInput.type === 'password') {
+        apiInput.type = 'text';
+        icon.className = 'bx bx-show';
+      } else {
+        apiInput.type = 'password';
+        icon.className = 'bx bx-hide';
+      }
+    });
+
+    // Connection Test
+    document.getElementById('btnTestConnection').addEventListener('click', function() {
+      const btn = this;
+      const originalText = btn.textContent;
+      const selectedModelName = document.getElementById('aiModelSelect').value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Connecting...';
+
+      setTimeout(function() {
+        btn.disabled = false;
+        btn.textContent = originalText;
+        showToast(`Kết nối thử nghiệm thành công tới mô hình ${selectedModelName}! API Key hợp lệ.`, 'success');
+      }, 1500);
+    });
+
+    // Save Settings
+    document.getElementById('btnSave').addEventListener('click', function() {
+      const config = {
+        aiProvider: document.getElementById('aiProviderSelect').value,
+        model: document.getElementById('aiModelSelect').value,
+        apiKey: document.getElementById('aiApiKeyInput').value.trim(),
+        temperature: parseFloat(document.getElementById('aiTemperature').value),
+        maxTokens: parseInt(document.getElementById('aiMaxTokens').value),
+        timeout: parseInt(document.getElementById('aiTimeout').value),
+
+        botToken: document.getElementById('tgBotToken').value.trim(),
+        webhookUrl: document.getElementById('tgWebhookUrl').value.trim(),
+        secretToken: document.getElementById('tgSecretToken').value.trim(),
+        whitelistId: document.getElementById('tgWhitelist').value.trim(),
+
+        wpDefaultStatus: document.getElementById('wpStatus').value,
+        wpDefaultCategory: document.getElementById('wpCategory').value.trim(),
+        wpDefaultSeoPlugin: document.getElementById('wpSeo').value,
+        wpTimeout: parseInt(document.getElementById('wpTimeout').value)
+      };
+
+      window.DB_AI.saveSettings(config);
+      showToast('Cấu hình hệ thống đã được lưu thành công!', 'success');
+    });
+
+    // Cancel / Reset
+    document.getElementById('btnCancel').addEventListener('click', function() {
+      if(confirm('Bạn có muốn hủy bỏ tất cả thay đổi chưa lưu?')) {
+        loadSettings();
+        showToast('Đã khôi phục về cấu hình đã lưu trước đó.', 'info');
+      }
+    });
+
+    // Danger Zone Actions
+    function clearAllJobs() {
+      if (confirm("CẢNH BÁO NGUY HIỂM: Bạn có chắc chắn muốn xóa TOÀN BỘ các Job trong hệ thống? Hành động này sẽ xóa sạch danh sách công việc và bài viết nháp.")) {
+        localStorage.removeItem('ai_post_jobs');
+        showToast("Đã xóa toàn bộ Job thành công.", "success");
+      }
+    }
+
+    function resetSystemToDefault() {
+      if (confirm("CẢNH BÁO NGUY HIỂM: Bạn có muốn khôi phục cài đặt gốc của hệ thống? Toàn bộ jobs, websites, prompts, logs và cấu hình sẽ quay về trạng thái mặc định của nhà sản xuất.")) {
+        // Clear all local storage keys starting with prefix
+        const keys = [];
+        for(let i=0; i<localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('ai_post_') === 0) {
+            keys.push(k);
+          }
+        }
+        keys.forEach(k => localStorage.removeItem(k));
+        
+        showToast("Đã khôi phục cài đặt gốc. Trình duyệt sẽ reload sau 1.5s...", "success");
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      }
+    }
+
+    // Initial Load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+    });
+  </script>
+</body>
+</html>

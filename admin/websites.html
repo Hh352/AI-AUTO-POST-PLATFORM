@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Website WordPress - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item active" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Website WordPress Liên Kết</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <h4 class="fw-bold pb-2 mb-4 border-bottom text-muted">
+              <i class="bx bx-globe me-2"></i>WordPress Sites
+            </h4>
+
+            <div class="row">
+              <!-- Left: Websites List -->
+              <div class="col-xl-8 col-lg-7 col-md-12 mb-4">
+                <div class="card h-100">
+                  <h5 class="card-header fw-bold">Danh sách Website đã cấu hình</h5>
+                  <div class="table-responsive text-nowrap mobile-card-table">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Tên Website</th>
+                          <th>URL</th>
+                          <th>Username</th>
+                          <th>SEO Plugin</th>
+                          <th>Trạng thái</th>
+                          <th>Kết nối</th>
+                          <th class="text-center">Hành động</th>
+                        </tr>
+                      </thead>
+                      <tbody id="websiteTableBody">
+                        <tr><td colspan="7" class="text-center">Đang tải danh sách...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Form add/edit website -->
+              <div class="col-xl-4 col-lg-5 col-md-12 mb-4">
+                <div class="card h-100">
+                  <div class="card-header border-bottom py-3">
+                    <h5 class="card-title fw-bold mb-0" id="formTitle">Thêm Website WordPress</h5>
+                  </div>
+                  <form id="websiteForm">
+                    <input type="hidden" id="siteId" />
+                    <div class="card-body py-4">
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Tên website</label>
+                        <input type="text" class="form-control" id="siteName" placeholder="Ví dụ: TechBlog VN" required />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">URL Website (WordPress)</label>
+                        <input type="url" class="form-control" id="siteUrl" placeholder="https://example.com" required />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Username WordPress</label>
+                        <input type="text" class="form-control" id="siteUsername" placeholder="Nhập username WordPress..." required />
+                      </div>
+                      <div class="mb-3 form-password-toggle">
+                        <label class="form-label fw-bold" for="siteAppPassword">Application Password</label>
+                        <div class="input-group input-group-merge">
+                          <input type="password" class="form-control" id="siteAppPassword" placeholder="xxxx xxxx xxxx xxxx" required />
+                          <span class="input-group-text cursor-pointer" id="togglePassword"><i class="bx bx-hide"></i></span>
+                        </div>
+                        <div class="form-text small" style="font-size: 11px;">
+                          Tạo khóa ứng dụng trong trang cá nhân Admin của WordPress (WP Dashboard > Users > Profile > Application Passwords).
+                        </div>
+                      </div>
+                      
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">Plugin SEO sử dụng</label>
+                        <select class="form-select" id="siteSeoPlugin">
+                          <option value="RankMath">RankMath SEO</option>
+                          <option value="Yoast SEO">Yoast SEO</option>
+                          <option value="None">Không sử dụng / Khác</option>
+                        </select>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6 col-12 mb-3">
+                          <label class="form-label fw-bold">Category mặc định</label>
+                          <input type="text" class="form-control" id="siteCategory" placeholder="Công nghệ" value="General" required />
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                          <label class="form-label fw-bold">Trạng thái mặc định</label>
+                          <select class="form-select" id="siteStatus">
+                            <option value="Draft">Draft (Nháp)</option>
+                            <option value="Publish">Publish (Đăng ngay)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="card-footer border-top py-3 d-flex justify-content-end gap-2">
+                      <button type="button" class="btn btn-outline-secondary" id="btnCancelEdit" style="display: none;" onclick="cancelEdit()">
+                        Hủy
+                      </button>
+                      <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        <i class="bx bx-save me-1"></i>Thêm website
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="wpToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã thực hiện thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    function logoutAdmin() {
+      sessionStorage.removeItem('admin_logged_in');
+      window.location.href = 'login.html';
+    }
+
+    function getConnectionBadge(status) {
+      if(status === 'Connected') {
+        return '<span class="badge bg-success"><i class="bx bx-check-circle me-1"></i>Connected</span>';
+      } else if(status === 'Failed') {
+        return '<span class="badge bg-danger"><i class="bx bx-x-circle me-1"></i>Failed</span>';
+      } else {
+        return '<span class="badge bg-warning text-dark"><i class="bx bx-loader bx-spin me-1"></i>Connecting...</span>';
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('wpToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function renderWebsites() {
+      const tbody = document.getElementById('websiteTableBody');
+      tbody.innerHTML = '';
+      
+      const sites = window.DB_AI.getWebsites();
+      if(sites.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Chưa cấu hình website nào.</td></tr>';
+        return;
+      }
+
+      sites.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="ID"><strong>#${s.id}</strong></td>
+          <td data-label="Tên Website" class="fw-bold">${s.name}</td>
+          <td data-label="URL"><a href="${s.url}" target="_blank" class="text-secondary text-truncate d-inline-block" style="max-width: 180px;">${s.url}</a></td>
+          <td data-label="Username"><code>${s.username}</code></td>
+          <td data-label="SEO Plugin"><span class="badge bg-label-primary">${s.seoPlugin}</span></td>
+          <td data-label="Trạng thái">
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" ${s.active !== false ? 'checked' : ''} onchange="toggleWebsiteActive(${s.id}, this.checked)" title="Kích hoạt / Tắt kích hoạt">
+            </div>
+          </td>
+          <td data-label="Kết nối" id="conn-badge-${s.id}">${getConnectionBadge(s.connectionStatus)}</td>
+          <td data-label="Hành động" class="text-center">
+            <button class="btn btn-sm btn-icon btn-outline-info me-1" onclick="testConnection(${s.id})" title="Kiểm tra kết nối"><i class="bx bx-wifi"></i></button>
+            <button class="btn btn-sm btn-icon btn-outline-primary me-1" onclick="editWebsite(${s.id})" title="Sửa cấu hình"><i class="bx bx-edit-alt"></i></button>
+            <button class="btn btn-sm btn-icon btn-outline-danger" onclick="deleteWebsite(${s.id})" title="Xóa liên kết"><i class="bx bx-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleWebsiteActive(id, isChecked) {
+      const sites = window.DB_AI.getWebsites();
+      const s = sites.find(x => x.id == id);
+      if(s) {
+        s.active = isChecked;
+        window.DB_AI.saveWebsite(s);
+        showToast(isChecked ? `Đã kích hoạt website "${s.name}".` : `Đã tắt kích hoạt website "${s.name}".`, "success");
+        renderWebsites();
+      }
+    }
+
+    // Handlers
+    function testConnection(id) {
+      showToast("Đang thực hiện kiểm tra kết nối API...", "info");
+      
+      // Update badge UI to spinner instantly
+      const badgeContainer = document.getElementById(`conn-badge-${id}`);
+      if (badgeContainer) badgeContainer.innerHTML = getConnectionBadge('Pending');
+
+      window.DB_AI.testWebsiteConnection(id, (success) => {
+        renderWebsites();
+        if(success) {
+          showToast("Kết nối API WordPress thành công!", "success");
+        } else {
+          showToast("Kết nối thất bại. Vui lòng kiểm tra Credentials/URL hoặc cài đặt REST API.", "danger");
+        }
+      });
+    }
+
+    function editWebsite(id) {
+      const sites = window.DB_AI.getWebsites();
+      const site = sites.find(s => s.id == id);
+      if(site) {
+        document.getElementById('siteId').value = site.id;
+        document.getElementById('siteName').value = site.name;
+        document.getElementById('siteUrl').value = site.url;
+        document.getElementById('siteUsername').value = site.username;
+        document.getElementById('siteAppPassword').value = site.applicationPassword;
+        document.getElementById('siteSeoPlugin').value = site.seoPlugin;
+        document.getElementById('siteCategory').value = site.defaultCategory;
+        document.getElementById('siteStatus').value = site.defaultStatus;
+
+        // Change Form branding
+        document.getElementById('formTitle').textContent = 'Sửa Website WordPress';
+        document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-check me-1"></i>Cập nhật';
+        document.getElementById('btnCancelEdit').style.display = 'inline-block';
+      }
+    }
+
+    function cancelEdit() {
+      document.getElementById('websiteForm').reset();
+      document.getElementById('siteId').value = '';
+      document.getElementById('formTitle').textContent = 'Thêm Website WordPress';
+      document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-save me-1"></i>Thêm website';
+      document.getElementById('btnCancelEdit').style.display = 'none';
+    }
+
+    function deleteWebsite(id) {
+      if(confirm(`Bạn có chắc chắn muốn xóa liên kết website ID #${id}?`)) {
+        window.DB_AI.deleteWebsite(id);
+        showToast("Đã xóa website liên kết.", "success");
+        renderWebsites();
+        cancelEdit();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWebsites();
+
+      // Application password show/hide toggle
+      document.getElementById('togglePassword').addEventListener('click', function() {
+        const pwInput = document.getElementById('siteAppPassword');
+        const icon = this.querySelector('i');
+        if (pwInput.type === 'password') {
+          pwInput.type = 'text';
+          icon.className = 'bx bx-show';
+        } else {
+          pwInput.type = 'password';
+          icon.className = 'bx bx-hide';
+        }
+      });
+
+      // Submit Form Handler
+      document.getElementById('websiteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const siteId = document.getElementById('siteId').value;
+        const siteName = document.getElementById('siteName').value.trim();
+        const siteUrl = document.getElementById('siteUrl').value.trim();
+        const username = document.getElementById('siteUsername').value.trim();
+        const appPassword = document.getElementById('siteAppPassword').value.trim();
+        const seoPlugin = document.getElementById('siteSeoPlugin').value;
+        const defaultCategory = document.getElementById('siteCategory').value.trim();
+        const defaultStatus = document.getElementById('siteStatus').value;
+
+        const newSite = {
+          name: siteName,
+          url: siteUrl,
+          username: username,
+          applicationPassword: appPassword,
+          seoPlugin: seoPlugin,
+          defaultCategory: defaultCategory,
+          defaultStatus: defaultStatus
+        };
+
+        if (siteId) {
+          newSite.id = parseInt(siteId);
+        }
+
+        window.DB_AI.saveWebsite(newSite);
+        showToast(siteId ? "Cập nhật website thành công!" : "Đã thêm website liên kết mới thành công!", "success");
+        
+        renderWebsites();
+        cancelEdit();
+      });
+    });
+  </script>
+</body>
+</html>

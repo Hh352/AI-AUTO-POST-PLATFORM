@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Queue Monitor - AI Auto Post Platform</title>
+
+  <script>
+    if (sessionStorage.getItem('admin_logged_in') !== 'true') { window.location.href = 'login.html'; }
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, .app-brand-text, th, .form-control, .btn { font-family: 'Google Sans Flex', sans-serif !important; }
+    .card-queue-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/vendor/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets/vendor/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="assets/css/demo.css" />
+  <link rel="stylesheet" href="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="assets/vendor/js/helpers.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-ai.js"></script>
+  <link rel="stylesheet" href="assets/css/admin-dark-mode.css" />
+</head>
+<body>
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+      
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="dashboard.html" class="app-brand-link">
+            <span class="app-brand-logo demo">
+              <span style="font-size: 24px; color: #696cff; font-weight: bold; line-height: 1;">A</span>
+            </span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2" style="text-transform: capitalize;">AI AutoPost</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+        <div class="menu-inner-shadow"></div>
+        <ul class="menu-inner py-1">
+          <li class="menu-item" id="menu-dashboard"><a href="dashboard.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-circle"></i><div>Dashboard</div></a></li>
+          <li class="menu-item" id="menu-jobs"><a href="jobs.html" class="menu-link"><i class="menu-icon tf-icons bx bx-bot"></i><div>Job Nội Dung</div></a></li>
+          <li class="menu-item" id="menu-posts"><a href="posts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-file"></i><div>Bài Viết Đã Tạo</div></a></li>
+          <li class="menu-item" id="menu-websites"><a href="websites.html" class="menu-link"><i class="menu-icon tf-icons bx bx-globe"></i><div>Website WordPress</div></a></li>
+          <li class="menu-item" id="menu-prompts"><a href="prompts.html" class="menu-link"><i class="menu-icon tf-icons bx bx-terminal"></i><div>Prompt AI</div></a></li>
+          <li class="menu-item" id="menu-webhook"><a href="log-webhook.html" class="menu-link"><i class="menu-icon tf-icons bx bx-transfer"></i><div>Log Webhook</div></a></li>
+          <li class="menu-item" id="menu-publish"><a href="log-publish.html" class="menu-link"><i class="menu-icon tf-icons bx bx-log-in-circle"></i><div>Log Publish</div></a></li>
+          <li class="menu-item active" id="menu-queue"><a href="queue.html" class="menu-link"><i class="menu-icon tf-icons bx bx-list-check"></i><div>Queue Monitor</div></a></li>
+          <li class="menu-item" id="menu-settings"><a href="settings.html" class="menu-link"><i class="menu-icon tf-icons bx bx-cog"></i><div>Cài Đặt</div></a></li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
+          </div>
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Giám Sát Hàng Đợi Hệ Thống (Queue)</h5></div>
+            <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <li class="nav-item me-3">
+                <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
+                  <i class="bx bx-moon bx-sm"></i>
+                </a>
+              </li>
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#"><div class="d-flex"><div class="flex-shrink-0 me-3"><div class="avatar avatar-online"><img src="assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" /></div></div><div class="flex-grow-1"><span class="fw-semibold d-block">Admin Quản Trị</span><small class="text-muted">Administrator</small></div></div></a></li>
+                  <li><div class="dropdown-divider"></div></li>
+                  <li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="logoutAdmin()"><i class="bx bx-power-off me-2"></i><span class="align-middle">Đăng xuất</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 class="fw-bold mb-0 text-muted"><i class="bx bx-list-check me-2"></i>Queue Monitor</h4>
+              <button class="btn btn-primary" onclick="retryAllFailedJobs()"><i class="bx bx-redo me-1"></i>Retry tất cả các lỗi</button>
+            </div>
+
+            <!-- Queue Cards Statistics -->
+            <div class="row">
+              <div class="col-lg-2 col-md-4 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="fw-semibold d-block mb-1 text-muted card-queue-title">Pending Jobs</span>
+                    <h3 class="card-title mb-0 fw-bold text-secondary" id="queue-pending">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-2 col-md-4 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="fw-semibold d-block mb-1 text-muted card-queue-title">Processing</span>
+                    <h3 class="card-title mb-0 fw-bold text-primary" id="queue-processing">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-2 col-md-4 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="fw-semibold d-block mb-1 text-muted card-queue-title">Failed Jobs</span>
+                    <h3 class="card-title mb-0 fw-bold text-danger" id="queue-failed">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="fw-semibold d-block mb-1 text-muted card-queue-title">Workers Active</span>
+                    <h3 class="card-title mb-0 fw-bold text-success" id="queue-workers">4 / 4</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6 col-12 mb-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="fw-semibold d-block mb-1 text-muted card-queue-title">Completed Today</span>
+                    <h3 class="card-title mb-0 fw-bold text-success" id="queue-completed">0</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Failed Queue Jobs List -->
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <h5 class="card-header fw-bold border-bottom">Hàng đợi công việc bị lỗi (Failed Jobs Table)</h5>
+                  <div class="table-responsive text-nowrap mobile-card-table">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Hàng đợi</th>
+                          <th>Tên Job (Keyword)</th>
+                          <th>Lỗi Chi Tiết (Error)</th>
+                          <th>Thất Bại Lúc</th>
+                          <th class="text-center">Thao tác</th>
+                        </tr>
+                      </thead>
+                      <tbody id="failedJobsTableBody">
+                        <tr><td colspan="6" class="text-center">Đang tải danh sách lỗi...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Footer -->
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+              <div class="mb-2 mb-md-0">© 2026 AI Auto Post Platform</div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Modal Error Log Detail -->
+  <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold text-danger"><i class="bx bx-bug me-2"></i>Chi tiết lỗi hệ thống</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fw-bold">Job Keyword: <span id="errorJobKeyword" class="text-primary"></span></p>
+          <div class="alert alert-danger mb-0" id="errorContent" style="font-family: monospace; font-size: 13px; line-height: 1.6;"></div>
+        </div>
+        <div class="modal-footer border-top pt-3">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="queueToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 10px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bx bx-check-circle fs-4" id="toastIcon"></i>
+          <span id="toastMessage">Đã thực hiện thành công!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="assets/vendor/libs/popper/popper.js"></script>
+  <script src="assets/vendor/js/bootstrap.js"></script>
+  <script src="assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets/vendor/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="../assets/js/theme-toggle.js"></script>
+  
+  <script>
+    let errorModalObj = null;
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('admin_logged_in');
+      window.location.href = 'login.html';
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('queueToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      toastEl.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      
+      if (type === 'success') {
+        toastEl.classList.add('bg-success');
+        toastIcon.className = 'bx bx-check-circle fs-4';
+      } else if (type === 'danger') {
+        toastEl.classList.add('bg-danger');
+        toastIcon.className = 'bx bx-error-alt fs-4';
+      } else if (type === 'info') {
+        toastEl.classList.add('bg-info');
+        toastIcon.className = 'bx bx-info-circle fs-4';
+      }
+
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    function renderQueue() {
+      const jobs = window.DB_AI.getJobs();
+      
+      // Calculate queue values
+      const pendingCount = jobs.filter(j => j.status === 'pending').length;
+      const processingCount = jobs.filter(j => ['processing', 'writing', 'seo_optimizing', 'publishing'].includes(j.status)).length;
+      const failedCount = jobs.filter(j => j.status === 'failed').length;
+      const completedCount = jobs.filter(j => j.status === 'completed').length;
+
+      document.getElementById('queue-pending').textContent = pendingCount;
+      document.getElementById('queue-processing').textContent = processingCount;
+      document.getElementById('queue-failed').textContent = failedCount;
+      document.getElementById('queue-completed').textContent = completedCount + 16; // Add mock completed today baseline
+
+      // Render Failed Table
+      const tbody = document.getElementById('failedJobsTableBody');
+      tbody.innerHTML = '';
+
+      const failedJobs = jobs.filter(j => j.status === 'failed');
+      if (failedJobs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Tuyệt vời! Không có job nào bị lỗi.</td></tr>';
+        return;
+      }
+
+      failedJobs.forEach(j => {
+        const date = new Date(j.createdAt);
+        const timeStr = date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'});
+        
+        // Mock queue name
+        const queueName = j.id % 2 === 0 ? 'high-priority' : 'default';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="ID"><strong>#${j.id}</strong></td>
+          <td data-label="Hàng đợi"><span class="badge bg-label-warning">${queueName}</span></td>
+          <td data-label="Tên Job (Keyword)"><span class="d-inline-block text-truncate fw-bold" style="max-width: 250px;" title="${j.keyword}">${j.keyword}</span></td>
+          <td data-label="Lỗi Chi Tiết"><span class="text-danger small fw-bold d-inline-block text-truncate" style="max-width: 300px;" title="${j.error}">${j.error || 'N/A'}</span></td>
+          <td data-label="Thất bại lúc">${timeStr}</td>
+          <td data-label="Thao tác" class="text-center">
+            <button class="btn btn-sm btn-icon btn-outline-info me-1" onclick="viewError(${j.id})" title="Xem Chi Tiết Lỗi"><i class="bx bx-bug"></i></button>
+            <button class="btn btn-sm btn-icon btn-outline-warning me-1" onclick="retryJob(${j.id})" title="Retry"><i class="bx bx-redo"></i></button>
+            <button class="btn btn-sm btn-icon btn-outline-danger" onclick="deleteJob(${j.id})" title="Xóa"><i class="bx bx-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function viewError(id) {
+      const job = window.DB_AI.getJob(id);
+      if(job) {
+        document.getElementById('errorJobKeyword').textContent = job.keyword;
+        document.getElementById('errorContent').textContent = job.error || 'Unknown Error Event Exception.';
+        errorModalObj.show();
+      }
+    }
+
+    function retryJob(id) {
+      showToast("Khởi động lại Job từ hàng đợi...", "info");
+      window.DB_AI.simulateQueueJob(id, (updatedJob) => {
+        renderQueue();
+        if (updatedJob.status === 'completed') {
+          showToast(`Job #${id} hoàn thành thành công!`, "success");
+        } else if (updatedJob.status === 'failed') {
+          showToast(`Job #${id} thất bại lại! Lỗi: ${updatedJob.error}`, "danger");
+        }
+      });
+      renderQueue();
+    }
+
+    function retryAllFailedJobs() {
+      const jobs = window.DB_AI.getJobs();
+      const failed = jobs.filter(j => j.status === 'failed');
+      if (failed.length === 0) {
+        showToast("Không có Job nào lỗi cần chạy lại.", "info");
+        return;
+      }
+      showToast(`Đang chạy lại ${failed.length} jobs bị lỗi...`, "info");
+      failed.forEach(j => {
+        window.DB_AI.simulateQueueJob(j.id, () => {
+          renderQueue();
+        });
+      });
+      renderQueue();
+    }
+
+    function deleteJob(id) {
+      if(confirm(`Bạn có chắc muốn xóa Job #${id} khỏi hàng đợi lỗi?`)) {
+        window.DB_AI.deleteJob(id);
+        showToast("Đã xóa Job.", "success");
+        renderQueue();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      errorModalObj = new bootstrap.Modal(document.getElementById('errorModal'));
+      renderQueue();
+    });
+  </script>
+</body>
+</html>
