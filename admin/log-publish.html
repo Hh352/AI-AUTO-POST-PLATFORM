@@ -65,7 +65,7 @@
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
           </div>
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <div class="navbar-nav align-items-center"><h5 class="mb-0">Nhật Ký WordPress API Request</h5></div>
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Nhật Ký WordPress <span class="text-nowrap">API Request</span></h5></div>
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item me-3">
                 <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
@@ -91,9 +91,9 @@
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y">
             
-            <div class="d-flex justify-content-between align-items-center mb-4">
-              <h4 class="fw-bold mb-0 text-muted"><i class="bx bx-log-in-circle me-2"></i>Publishing Logs</h4>
-              <button class="btn btn-outline-danger" onclick="clearPublishLogs()"><i class="bx bx-trash me-1"></i>Xóa nhật ký</button>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+              <h4 class="fw-bold mb-0 text-muted text-nowrap"><i class="bx bx-log-in-circle me-2"></i>Publishing Logs</h4>
+              <button class="btn btn-outline-danger text-nowrap" onclick="clearPublishLogs()"><i class="bx bx-trash me-1"></i>Xóa nhật ký</button>
             </div>
 
             <!-- Publish logs card -->
@@ -102,18 +102,16 @@
                 <table class="table table-hover">
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Job ID</th>
-                      <th>Website WordPress</th>
-                      <th>Endpoint API</th>
-                      <th>HTTP Status</th>
+                      <th style="width: 70px;">ID</th>
+                      <th>Job & Website</th>
+                      <th>Endpoint & Status</th>
                       <th>Lỗi trả về (nếu có)</th>
-                      <th>Thời gian tạo</th>
-                      <th class="text-center">Hành động</th>
+                      <th style="width: 150px;">Thời gian tạo</th>
+                      <th class="text-center" style="width: 90px;">Hành động</th>
                     </tr>
                   </thead>
                   <tbody id="publishLogsTableBody">
-                    <tr><td colspan="8" class="text-center">Đang tải nhật ký xuất bản...</td></tr>
+                    <tr><td colspan="6" class="text-center">Đang tải nhật ký xuất bản...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -234,10 +232,14 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td data-label="ID"><strong>#${l.id}</strong></td>
-          <td data-label="Job ID"><a href="job-detail.html?id=${l.jobId}" class="fw-bold">Job #${l.jobId}</a></td>
-          <td data-label="Website"><span class="badge bg-label-secondary">${l.website}</span></td>
-          <td data-label="Endpoint API"><code>${l.endpoint}</code></td>
-          <td data-label="HTTP Status">${getStatusBadge(l.httpStatus)}</td>
+          <td data-label="Job & Website">
+            <span class="badge bg-label-secondary mb-1">${l.website}</span>
+            <small class="d-block" style="font-size: 11px;"><i class="bx bx-bot me-1"></i><a href="job-detail.html?id=${l.jobId}" class="fw-bold">Job #${l.jobId}</a></small>
+          </td>
+          <td data-label="Endpoint & Status">
+            <div class="mb-1">${getStatusBadge(l.httpStatus)}</div>
+            <small class="text-muted d-block" style="font-size: 11px; font-family: monospace;"><code>${l.endpoint}</code></small>
+          </td>
           <td data-label="Lỗi trả về"><span class="text-danger small fw-bold">${l.error || '-'}</span></td>
           <td data-label="Thời gian tạo">${timeStr}</td>
           <td data-label="Thao tác" class="text-center">

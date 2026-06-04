@@ -70,7 +70,7 @@
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
           </div>
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Prompt AI Động</h5></div>
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Prompt <span class="text-nowrap">AI Động</span></h5></div>
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item me-3">
                 <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
@@ -96,92 +96,30 @@
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y">
             
-            <h4 class="fw-bold pb-2 mb-4 border-bottom text-muted">
-              <i class="bx bx-terminal me-2"></i>Cấu hình Prompt
-            </h4>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+              <h4 class="fw-bold mb-0 text-muted text-nowrap"><i class="bx bx-terminal me-2"></i>Cấu hình Prompt</h4>
+              <button class="btn btn-primary text-nowrap" onclick="openAddPromptModal()"><i class="bx bx-plus me-1"></i>Thêm Prompt mới</button>
+            </div>
 
-            <div class="row">
-              <!-- Left: Prompts List -->
-              <div class="col-xl-6 col-lg-6 col-md-12 mb-4">
-                <div class="card h-100">
-                  <h5 class="card-header fw-bold">Danh sách Prompt có sẵn</h5>
-                  <div class="table-responsive text-nowrap mobile-card-table">
-                    <table class="table table-hover">
-                      <thead>
-                        <tr>
-                          <th>ID</th>
-                          <th>Tên Prompt</th>
-                          <th>Ngành nghề</th>
-                          <th>Ngôn ngữ</th>
-                          <th>Kích hoạt</th>
-                          <th class="text-center">Thao tác</th>
-                        </tr>
-                      </thead>
-                      <tbody id="promptTableBody">
-                        <tr><td colspan="6" class="text-center">Đang tải danh sách prompt...</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right: Form add/edit prompt -->
-              <div class="col-xl-6 col-lg-6 col-md-12 mb-4">
-                <div class="card h-100">
-                  <div class="card-header border-bottom py-3">
-                    <h5 class="card-title fw-bold mb-0" id="formTitle">Thêm Prompt AI mới</h5>
-                  </div>
-                  <form id="promptForm">
-                    <input type="hidden" id="promptId" />
-                    <div class="card-body py-4">
-                      
-                      <div class="mb-3">
-                        <label class="form-label fw-bold">Tên Prompt</label>
-                        <input type="text" class="form-control" id="promptName" placeholder="Ví dụ: Viết bài SEO du lịch" required />
-                      </div>
-
-                      <div class="row">
-                        <div class="col-md-6 col-12 mb-3">
-                          <label class="form-label fw-bold">Ngành nghề</label>
-                          <input type="text" class="form-control" id="promptNiche" placeholder="Công nghệ, Du lịch..." required />
-                        </div>
-                        <div class="col-md-6 col-12 mb-3">
-                          <label class="form-label fw-bold">Ngôn ngữ</label>
-                          <select class="form-select" id="promptLanguage">
-                            <option value="Tiếng Việt">Tiếng Việt</option>
-                            <option value="English">English</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <div class="mb-3">
-                        <label class="form-label fw-bold">System Prompt</label>
-                        <textarea class="form-control prompt-textarea" id="promptSystem" rows="4" placeholder="Vai trò của AI (ví dụ: Bạn là nhà báo, chuyên gia ẩm thực...)" required></textarea>
-                      </div>
-
-                      <div class="mb-3">
-                        <label class="form-label fw-bold">User Prompt</label>
-                        <textarea class="form-control prompt-textarea" id="promptUser" rows="5" placeholder="Yêu cầu viết bài, dùng biến {keyword} để hệ thống chèn từ khóa tự động." required></textarea>
-                      </div>
-
-                      <div class="mb-0">
-                        <div class="form-check form-switch">
-                          <input class="form-check-input" type="checkbox" id="promptActive" />
-                          <label class="form-check-label fw-bold" for="promptActive">Kích hoạt làm Prompt mặc định</label>
-                        </div>
-                      </div>
-
-                    </div>
-                    <div class="card-footer border-top py-3 d-flex justify-content-end gap-2">
-                      <button type="button" class="btn btn-outline-secondary" id="btnCancelEdit" style="display: none;" onclick="cancelEdit()">
-                        Hủy
-                      </button>
-                      <button type="submit" class="btn btn-primary" id="btnSubmit">
-                        <i class="bx bx-save me-1"></i>Thêm Prompt
-                      </button>
-                    </div>
-                  </form>
-                </div>
+            <!-- Full-width Prompts List -->
+            <div class="card">
+              <h5 class="card-header fw-bold">Danh sách Prompt có sẵn</h5>
+              <div class="table-responsive text-nowrap mobile-card-table">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Tên Prompt</th>
+                      <th>Ngành nghề</th>
+                      <th>Ngôn ngữ</th>
+                      <th>Kích hoạt</th>
+                      <th class="text-center">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="promptTableBody">
+                    <tr><td colspan="6" class="text-center">Đang tải danh sách prompt...</td></tr>
+                  </tbody>
+                </table>
               </div>
             </div>
 
@@ -197,6 +135,64 @@
       </div>
     </div>
     <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Modal Thêm/Sửa Prompt -->
+  <div class="modal fade" id="promptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="formTitle">Thêm Prompt AI mới</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="promptForm">
+          <input type="hidden" id="promptId" />
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Tên Prompt</label>
+              <input type="text" class="form-control" id="promptName" placeholder="Ví dụ: Viết bài SEO du lịch" required />
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Ngành nghề</label>
+                <input type="text" class="form-control" id="promptNiche" placeholder="Công nghệ, Du lịch..." required />
+              </div>
+              <div class="col-md-6 col-12 mb-3">
+                <label class="form-label fw-bold">Ngôn ngữ</label>
+                <select class="form-select" id="promptLanguage">
+                  <option value="Tiếng Việt">Tiếng Việt</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">System Prompt</label>
+              <textarea class="form-control prompt-textarea" id="promptSystem" rows="4" placeholder="Vai trò của AI (ví dụ: Bạn là nhà báo, chuyên gia ẩm thực...)" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">User Prompt</label>
+              <textarea class="form-control prompt-textarea" id="promptUser" rows="5" placeholder="Yêu cầu viết bài, dùng biến {keyword} để hệ thống chèn từ khóa tự động." required></textarea>
+            </div>
+
+            <div class="mb-0">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="promptActive" />
+                <label class="form-check-label fw-bold" for="promptActive">Kích hoạt làm Prompt mặc định</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top pt-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit">
+              <i class="bx bx-save me-1"></i>Thêm Prompt
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notification -->
@@ -221,6 +217,8 @@
   <script src="../assets/js/theme-toggle.js"></script>
   
   <script>
+    let promptModalObj = null;
+
     function logoutAdmin() {
       sessionStorage.removeItem('admin_logged_in');
       window.location.href = 'login.html';
@@ -263,7 +261,7 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td data-label="ID"><strong>#${p.id}</strong></td>
-          <td data-label="Tên Prompt" class="fw-bold text-truncate" style="max-width: 150px;" title="${p.name}">${p.name}</td>
+          <td data-label="Tên Prompt" class="fw-bold text-truncate" style="max-width: 250px;" title="${p.name}">${p.name}</td>
           <td data-label="Ngành nghề"><span class="badge bg-label-secondary">${p.niche}</span></td>
           <td data-label="Ngôn ngữ">${p.language}</td>
           <td data-label="Kích hoạt">
@@ -292,6 +290,13 @@
       }
     }
 
+    function openAddPromptModal() {
+      cancelEdit();
+      document.getElementById('formTitle').textContent = 'Thêm Prompt AI mới';
+      document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-save me-1"></i>Thêm Prompt';
+      promptModalObj.show();
+    }
+
     function editPrompt(id) {
       const prompts = window.DB_AI.getPrompts();
       const p = prompts.find(x => x.id == id);
@@ -306,16 +311,13 @@
 
         document.getElementById('formTitle').textContent = 'Sửa Prompt AI';
         document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-check me-1"></i>Cập nhật';
-        document.getElementById('btnCancelEdit').style.display = 'inline-block';
+        promptModalObj.show();
       }
     }
 
     function cancelEdit() {
       document.getElementById('promptForm').reset();
       document.getElementById('promptId').value = '';
-      document.getElementById('formTitle').textContent = 'Thêm Prompt AI mới';
-      document.getElementById('btnSubmit').innerHTML = '<i class="bx bx-save me-1"></i>Thêm Prompt';
-      document.getElementById('btnCancelEdit').style.display = 'none';
     }
 
     function deletePrompt(id) {
@@ -328,6 +330,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      promptModalObj = new bootstrap.Modal(document.getElementById('promptModal'));
       renderPrompts();
 
       // Submit form
@@ -358,6 +361,7 @@
         window.DB_AI.savePrompt(newPrompt);
         showToast(promptId ? "Cập nhật Prompt thành công!" : "Đã thêm Prompt mới thành công!", "success");
         
+        promptModalObj.hide();
         renderPrompts();
         cancelEdit();
       });

@@ -65,7 +65,7 @@
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
           </div>
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <div class="navbar-nav align-items-center"><h5 class="mb-0">Lịch Sử Nhận Webhook</h5></div>
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Lịch Sử Nhận <span class="text-nowrap">Webhook</span></h5></div>
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item me-3">
                 <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
@@ -91,9 +91,9 @@
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y">
             
-            <div class="d-flex justify-content-between align-items-center mb-4">
-              <h4 class="fw-bold mb-0 text-muted"><i class="bx bx-transfer me-2"></i>Log Webhook</h4>
-              <button class="btn btn-outline-danger" onclick="clearAllLogs()"><i class="bx bx-trash me-1"></i>Xóa sạch logs</button>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+              <h4 class="fw-bold mb-0 text-muted text-nowrap"><i class="bx bx-transfer me-2"></i>Log Webhook</h4>
+              <button class="btn btn-outline-danger text-nowrap" onclick="clearAllLogs()"><i class="bx bx-trash me-1"></i>Xóa sạch logs</button>
             </div>
 
             <!-- Webhook logs card -->
@@ -102,18 +102,16 @@
                 <table class="table table-hover">
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Nguồn</th>
-                      <th>Sự kiện</th>
-                      <th>Payload</th>
-                      <th>Trạng thái</th>
-                      <th>IP gửi đến</th>
-                      <th>Thời gian nhận</th>
-                      <th class="text-center">Thao tác</th>
+                      <th style="width: 70px;">ID</th>
+                      <th>Nguồn & IP</th>
+                      <th>Sự kiện & Payload</th>
+                      <th style="width: 100px;">Trạng thái</th>
+                      <th style="width: 150px;">Thời gian nhận</th>
+                      <th class="text-center" style="width: 120px;">Thao tác</th>
                     </tr>
                   </thead>
                   <tbody id="webhookTableBody">
-                    <tr><td colspan="8" class="text-center">Đang tải lịch sử webhook...</td></tr>
+                    <tr><td colspan="6" class="text-center">Đang tải lịch sử webhook...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -225,11 +223,15 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td data-label="ID"><strong>#${h.id}</strong></td>
-          <td data-label="Nguồn"><span class="badge bg-label-info">${h.source}</span></td>
-          <td data-label="Sự kiện"><code>${h.event}</code></td>
-          <td data-label="Payload"><span class="d-inline-block text-truncate text-muted" style="max-width: 250px; font-family: monospace;">${h.payload}</span></td>
+          <td data-label="Nguồn & IP">
+            <span class="badge bg-label-info mb-1">${h.source}</span>
+            <small class="text-muted d-block" style="font-size: 11px;"><i class="bx bx-laptop me-1"></i>IP: <code>${h.ip}</code></small>
+          </td>
+          <td data-label="Sự kiện & Payload">
+            <div class="mb-1"><code>${h.event}</code></div>
+            <small class="text-muted d-block text-truncate" style="max-width: 300px; font-family: monospace; font-size: 11px;">${h.payload}</small>
+          </td>
           <td data-label="Trạng thái">${getStatusBadge(h.status)}</td>
-          <td data-label="IP gửi đến"><code>${h.ip}</code></td>
           <td data-label="Thời gian nhận">${timeStr}</td>
           <td data-label="Thao tác" class="text-center">
             <button class="btn btn-sm btn-icon btn-outline-primary me-1" onclick="viewPayload('${h.id}')" title="Xem Payload"><i class="bx bx-show"></i></button>

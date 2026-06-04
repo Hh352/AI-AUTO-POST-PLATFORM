@@ -68,7 +68,7 @@
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
           </div>
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Job AI Tự Động</h5></div>
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Job <span class="text-nowrap">AI Tự Động</span></h5></div>
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item me-3">
                 <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
@@ -130,19 +130,17 @@
                 <table class="table table-hover">
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Keyword chính</th>
-                      <th>Website WordPress</th>
-                      <th>Ngôn ngữ</th>
-                      <th>Tiến trình</th>
-                      <th>Trạng thái</th>
-                      <th>Publish Mode</th>
-                      <th>Ngày tạo</th>
-                      <th class="text-center">Thao tác</th>
+                      <th style="width: 70px;">ID</th>
+                      <th>Keyword & Tiến trình</th>
+                      <th>Website & Ngôn ngữ</th>
+                      <th style="width: 140px;">Trạng thái</th>
+                      <th style="width: 120px;">Chế độ</th>
+                      <th style="width: 150px;">Ngày tạo</th>
+                      <th class="text-center" style="width: 90px;">Thao tác</th>
                     </tr>
                   </thead>
                   <tbody id="jobsTableBody">
-                    <tr><td colspan="9" class="text-center">Đang tải danh sách job...</td></tr>
+                    <tr><td colspan="7" class="text-center">Đang tải danh sách job...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -332,16 +330,18 @@
         tr.id = `job-row-${j.id}`;
         tr.innerHTML = `
           <td data-label="ID"><strong>#${j.id}</strong></td>
-          <td data-label="Keyword"><span class="d-inline-block text-truncate fw-bold" style="max-width: 250px;" title="${j.keyword}">${j.keyword}</span></td>
-          <td data-label="Website"><span class="badge bg-label-secondary">${j.websiteName}</span></td>
-          <td data-label="Ngôn ngữ">${j.language}</td>
-          <td data-label="Tiến trình">
-            <div class="d-flex align-items-center">
+          <td data-label="Keyword">
+            <span class="d-block text-truncate fw-bold mb-1" style="max-width: 250px;" title="${j.keyword}">${j.keyword}</span>
+            <div class="d-flex align-items-center" style="max-width: 220px;">
               <div class="progress w-100 me-2" style="height: 6px;">
                 <div class="progress-bar ${j.status === 'failed' ? 'bg-danger' : 'bg-primary'}" id="bar-${j.id}" role="progressbar" style="width: ${j.progress}%" aria-valuenow="${j.progress}" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
               <small id="text-prog-${j.id}">${j.progress}%</small>
             </div>
+          </td>
+          <td data-label="Website">
+            <span class="badge bg-label-secondary mb-1">${j.websiteName}</span>
+            <small class="text-muted d-block" style="font-size: 11px;"><i class="bx bx-globe me-1"></i>${j.language}</small>
           </td>
           <td data-label="Trạng thái" id="status-container-${j.id}">${getStatusBadge(j.status)}</td>
           <td data-label="Chế độ">

@@ -77,7 +77,7 @@
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)"><i class="bx bx-menu bx-sm"></i></a>
           </div>
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản Lý Bài Viết Đã Tạo</h5></div>
+            <div class="navbar-nav align-items-center"><h5 class="mb-0">Quản lý Bài Viết <span class="text-nowrap">Đã Tạo</span></h5></div>
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item me-3">
                 <a class="nav-link theme-toggle-btn cursor-pointer" title="Chuyển đổi giao diện">
@@ -113,18 +113,16 @@
                 <table class="table table-hover">
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Tiêu đề bài viết</th>
-                      <th>Keyword</th>
-                      <th>Website WordPress</th>
-                      <th>WP Post ID</th>
-                      <th>Trạng thái</th>
-                      <th>Ngày tạo</th>
-                      <th class="text-center">Thao tác</th>
+                      <th style="width: 70px;">ID</th>
+                      <th>Tiêu đề & Từ khóa</th>
+                      <th>Website & WP Post ID</th>
+                      <th style="width: 120px;">Trạng thái</th>
+                      <th style="width: 150px;">Ngày tạo</th>
+                      <th class="text-center" style="width: 120px;">Thao tác</th>
                     </tr>
                   </thead>
                   <tbody id="postsTableBody">
-                    <tr><td colspan="8" class="text-center">Đang tải danh sách bài viết...</td></tr>
+                    <tr><td colspan="6" class="text-center">Đang tải danh sách bài viết...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -251,10 +249,14 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td data-label="ID"><strong>#${j.id}</strong></td>
-          <td data-label="Tiêu đề" class="fw-bold text-truncate" style="max-width: 250px;" title="${j.output ? j.output.seoTitle : j.keyword}">${j.output ? j.output.seoTitle : j.keyword}</td>
-          <td data-label="Keyword"><code>${j.keyword}</code></td>
-          <td data-label="Website"><span class="badge bg-label-secondary">${j.websiteName}</span></td>
-          <td data-label="WP Post ID"><code>${mockPostId}</code></td>
+          <td data-label="Tiêu đề & Từ khóa">
+            <span class="d-block fw-bold text-truncate mb-1" style="max-width: 300px;" title="${j.output ? j.output.seoTitle : j.keyword}">${j.output ? j.output.seoTitle : j.keyword}</span>
+            <small class="text-muted d-block" style="font-size: 11px;"><i class="bx bx-key me-1"></i>Từ khóa: <code>${j.keyword}</code></small>
+          </td>
+          <td data-label="Website & WP ID">
+            <span class="badge bg-label-secondary mb-1">${j.websiteName}</span>
+            <small class="text-muted d-block" style="font-size: 11px;"><i class="bx bx-hash me-1"></i>WP ID: <code>${mockPostId}</code></small>
+          </td>
           <td data-label="Trạng thái"><span class="badge bg-success">Published</span></td>
           <td data-label="Ngày tạo">${timeStr}</td>
           <td data-label="Thao tác" class="text-center">
